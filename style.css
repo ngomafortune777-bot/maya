@@ -2440,3 +2440,84 @@ button:disabled {
     }
 
 }
+
+
+
+/* ==========================================
+   REALISTIC MAYA ROSE
+========================================== */
+
+.welcome-rose {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 20px;
+}
+
+.realistic-rose {
+    width: clamp(130px, 25vw, 280px);
+    max-height: 30vh;
+    height: auto;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255, 0, 70, 0.6))
+        drop-shadow(0 0 35px rgba(180, 0, 50, 0.4));
+
+    animation: realisticRoseFloat 5s ease-in-out infinite;
+}
+
+@keyframes realisticRoseFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+/* REALISTIC FALLING FLOWERS */
+
+#rose-petals .petal {
+    position: absolute;
+    top: -100px;
+
+    background-color: transparent;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 0;
+    box-shadow: none;
+    pointer-events: none;
+
+    animation: realisticPetalFall 10s linear forwards;
+}
+
+@keyframes realisticPetalFall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    30% {
+        transform: translate3d(45px, 30vh, 0)
+                   rotate(90deg);
+    }
+
+    60% {
+        transform: translate3d(-35px, 65vh, 0)
+                   rotate(220deg);
+    }
+
+    100% {
+        transform: translate3d(70px, 120vh, 0)
+                   rotate(360deg);
+        opacity: 0;
+    }
+}

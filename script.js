@@ -653,44 +653,58 @@ function createParticle() {
 }
 
 
+
+
+
 /* ==========================================
    21. FALLING ROSE PETALS
 ========================================== */
 
+
+
+
+
+/* ==========================================
+   REALISTIC ROSE ANIMATION
+========================================== */
+
 function createRosePetal() {
 
-    const petal =
-        document.createElement("div");
+    const petal = document.createElement("div");
 
     petal.className = "petal";
+
+    const randomNumber =
+        Math.floor(Math.random() * 9) + 1;
+
+    const imagePath =
+        `flowers/redrose (${randomNumber}).png`;
+
+    petal.style.backgroundImage =
+        `url("${imagePath}")`;
 
     petal.style.left =
         Math.random() * 100 + "%";
 
-    petal.style.width =
-        12 + Math.random() * 15 + "px";
+    const size = 35 + Math.random() * 55;
 
-    petal.style.height =
-        18 + Math.random() * 18 + "px";
+    petal.style.width = size + "px";
 
-    const duration =
-        7 + Math.random() * 6;
+    petal.style.height = size + "px";
+
+    const duration = 7 + Math.random() * 7;
 
     petal.style.animationDuration =
         duration + "s";
 
-    petal.style.opacity =
-        0.5 + Math.random() * 0.5;
-
     rosePetals.appendChild(petal);
 
     setTimeout(() => {
-
         petal.remove();
-
     }, duration * 1000);
-
 }
+
+
 
 
 /* ==========================================
