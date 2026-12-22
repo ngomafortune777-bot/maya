@@ -1,1115 +1,1572 @@
+
+
 /* ==========================================
    MAYA'S CINEMATIC BIRTHDAY EXPERIENCE
-   PREMIUM ROMANTIC DESIGN
+   Created with love by Fortune
 ========================================== */
 
 
 /* ==========================================
-   01. IMPORT ELEGANT FONTS
-========================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
-
-
-/* ==========================================
-   02. COLOUR PALETTE
-========================================== */
-
-:root {
-
-    --deep-black: #080005;
-
-    --dark-burgundy: #20000e;
-
-    --burgundy: #50001e;
-
-    --crimson: #9b0038;
-
-    --rose-red: #d4145a;
-
-    --rose-pink: #ff80a8;
-
-    --soft-pink: #ffd1df;
-
-    --champagne-gold: #f5d69b;
-
-    --luxury-gold: #d4af37;
-
-    --ivory: #fff8f2;
-
-    --white: #ffffff;
-
-    --glass: rgba(35, 0, 18, 0.55);
-
-    --glass-border: rgba(255, 215, 225, 0.25);
-
-    --script-font: "Great Vibes", cursive;
-
-    --elegant-font: "Cormorant Garamond", Georgia, serif;
-
-    --modern-font: "Montserrat", Arial, sans-serif;
-
-}
-
-
-/* ==========================================
-   03. GENERAL RESET
+   01. GLOBAL RESET
 ========================================== */
 
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
-    -webkit-tap-highlight-color: transparent;
-
 }
 
 html {
-
     width: 100%;
-
-    height: 100%;
-
+    min-height: 100%;
     scroll-behavior: smooth;
-
 }
 
 body {
-
     width: 100%;
-
-    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 
     overflow: hidden;
 
-    background: var(--deep-black);
+    background: #180710;
+    color: #fff4ed;
 
-    color: var(--white);
-
-    font-family: var(--modern-font);
+    font-family: Georgia, "Times New Roman", serif;
 
     -webkit-font-smoothing: antialiased;
-
-    -moz-osx-font-smoothing: grayscale;
-
 }
 
 button {
-
-    font-family: inherit;
-
-    color: inherit;
-
+    font: inherit;
     cursor: pointer;
-
-    border: none;
-
-    outline: none;
-
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible {
+    outline: 2px solid #f4cf91;
+    outline-offset: 4px;
+}
 
-    outline: 2px solid var(--champagne-gold);
+[hidden] {
+    display: none !important;
+}
 
-    outline-offset: 5px;
+
+/* ==========================================
+   02. CINEMATIC STAGE
+========================================== */
+
+#cinematic-stage {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #180710;
+}
+
+
+/* ==========================================
+   03. PHOTOGRAPHIC BACKGROUND
+========================================== */
+
+.photo-layer {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease-in-out;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+.photo-layer.active {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   04. ROMANTIC CINEMATIC OVERLAY
+========================================== */
+
+.romantic-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(22, 4, 15, 0.15),
+            rgba(35, 5, 20, 0.10) 35%,
+            rgba(30, 4, 17, 0.45) 70%,
+            rgba(15, 3, 10, 0.90)
+        );
+}
+
+
+/* ==========================================
+   05. ROMANTIC ATMOSPHERE
+========================================== */
+
+#glowing-particles,
+#floating-hearts,
+#falling-roses,
+#fireworks {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#glowing-particles {
+    z-index: 3;
+}
+
+#floating-hearts {
+    z-index: 4;
+}
+
+#falling-roses {
+    z-index: 5;
+}
+
+#fireworks {
+    z-index: 6;
+}
+
+
+/* ==========================================
+   06. TOP DECORATION
+========================================== */
+
+.top-decoration {
+    position: absolute;
+
+    top: 4%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    color: #f4cf91;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 15px rgba(255, 190, 110, 0.6);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   07. MAIN BIRTHDAY CONTENT
+========================================== */
+
+.birthday-content {
+    position: absolute;
+
+    left: 50%;
+    bottom: 15%;
+
+    transform: translateX(-50%);
+
+    width: min(90%, 1000px);
+
+    z-index: 10;
+
+    text-align: center;
+
+    pointer-events: auto;
+}
+
+
+/* ==========================================
+   08. INTRODUCTORY TEXT
+========================================== */
+
+.intro-text {
+    font-size: clamp(0.8rem, 1.8vw, 1.3rem);
+
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+
+    color: #f4cf91;
+
+    margin-bottom: 0.8rem;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+
+/* ==========================================
+   09. BIRTHDAY TITLE
+========================================== */
+
+.birthday-title {
+    font-size: clamp(2rem, 5.5vw, 5.5rem);
+
+    font-weight: 400;
+    line-height: 1.05;
+
+    color: #fff4ed;
+
+    text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(255, 120, 160, 0.35);
+}
+
+.maya-title {
+    display: block;
+
+    font-size: clamp(3.2rem, 9vw, 8rem);
+
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+
+    color: #f4cf91;
+
+    text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(255, 180, 100, 0.55);
+}
+
+
+/* ==========================================
+   10. GOLDEN DIVIDER
+========================================== */
+
+.gold-divider {
+    width: min(65%, 360px);
+    height: 2px;
+
+    margin: 1rem auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #f4cf91,
+        transparent
+    );
+
+    box-shadow:
+        0 0 12px rgba(244, 207, 145, 0.5);
+}
+
+
+/* ==========================================
+   11. BIRTHDAY MESSAGE
+========================================== */
+
+.birthday-message {
+    font-size: clamp(1rem, 2.2vw, 1.7rem);
+
+    line-height: 1.5;
+
+    color: #fff4ed;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.dedication {
+    margin-top: 0.6rem;
+
+    font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+
+    font-style: italic;
+
+    color: #f4cf91;
+}
+
+
+/* ==========================================
+   12. ROMANTIC ACTION BUTTONS
+========================================== */
+
+.romantic-actions {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 1.2rem;
+}
+
+
+/* ==========================================
+   13. PHOTOGRAPH NAVIGATION
+========================================== */
+
+.photo-button {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 12;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 207, 145, 0.6);
+
+    background: rgba(35, 8, 23, 0.65);
+
+    color: #f4cf91;
+
+    font-size: 1.5rem;
+
+    display: grid;
+    place-items: center;
+
+    transition: background 0.3s ease;
+}
+
+.photo-button:hover {
+    background: rgba(100, 25, 55, 0.85);
+}
+
+.photo-button.previous {
+    left: 2%;
+}
+
+.photo-button.next {
+    right: 2%;
+}
+
+
+/* ==========================================
+   14. MUSIC PLAYER
+========================================== */
+
+.music-player {
+    position: absolute;
+
+    bottom: 2%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 10px 18px;
+
+    max-width: 95%;
+
+    border-radius: 50px;
+
+    background: rgba(28, 5, 18, 0.80);
+
+    border: 1px solid rgba(244, 207, 145, 0.4);
+
+    backdrop-filter: blur(12px);
+}
+
+.music-player button {
+    min-width: 36px;
+    min-height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(244, 207, 145, 0.12);
+
+    color: #f4cf91;
+
+    font-size: 1rem;
+}
+
+.music-player button:hover {
+    background: rgba(244, 207, 145, 0.3);
+}
+
+#photo-counter {
+    font-size: 0.85rem;
+    color: #fff4ed;
+}
+
+
+/* ==========================================
+   15. FLOATING HEARTS
+========================================== */
+
+.floating-heart {
+    position: absolute;
+
+    bottom: -60px;
+
+    color: #ff6b9d;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 12px rgba(255, 80, 140, 0.7);
+
+    animation: heartRise 8s linear forwards;
+}
+
+@keyframes heartRise {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform:
+            translateY(-115vh) rotate(35deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   16. FALLING ROSES
+========================================== */
+
+.falling-rose {
+    position: absolute;
+
+    top: -80px;
+
+    height: auto;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255, 70, 110, 0.4));
+
+    animation: roseFall 9s linear forwards;
+}
+
+@keyframes roseFall {
+
+    0% {
+        transform:
+            translateY(0) rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform:
+            translateY(115vh)
+            translateX(40px)
+            rotate(320deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   17. GOLDEN GLOWING PARTICLES
+========================================== */
+
+.glow-particle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: #f4cf91;
+
+    box-shadow:
+        0 0 8px #f4cf91,
+        0 0 18px rgba(255, 180, 90, 0.8);
+
+    pointer-events: none;
+
+    animation: goldenGlow 6s ease-in-out forwards;
+}
+
+@keyframes goldenGlow {
+
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1.2);
+        opacity: 0.9;
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    #floating-hearts,
+    #falling-roses,
+    #glowing-particles,
+    #fireworks {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   19. ANDROID AND SMALL SCREENS
+========================================== */
+
+@media (max-width: 768px) {
+
+    .birthday-content {
+        width: 88%;
+        bottom: 17%;
+    }
+
+    .intro-text {
+        letter-spacing: 0.18em;
+    }
+
+    .birthday-title {
+        font-size: clamp(1.8rem, 7vw, 3.5rem);
+    }
+
+    .maya-title {
+        font-size: clamp(3rem, 15vw, 5.5rem);
+    }
+
+    .birthday-message {
+        font-size: 1rem;
+    }
+
+    .photo-button {
+        width: 38px;
+        height: 38px;
+
+        font-size: 1.1rem;
+    }
+
+    .romantic-actions {
+        gap: 8px;
+    }
+
+    .music-player {
+        bottom: 2%;
+        gap: 8px;
+
+        padding: 8px 12px;
+    }
 
 }
 
-button:disabled {
 
-    cursor: wait;
+/* ==========================================
+   20. LANDSCAPE MOBILE SCREENS
+========================================== */
 
-    opacity: 0.65;
+@media (max-height: 500px) {
+
+    .birthday-content {
+        bottom: 18%;
+    }
+
+    .birthday-title {
+        font-size: 1.8rem;
+    }
+
+    .maya-title {
+        font-size: 3rem;
+    }
+
+    .intro-text {
+        font-size: 0.7rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .gold-divider {
+        margin: 0.4rem auto;
+    }
+
+    .birthday-message,
+    .dedication {
+        font-size: 0.85rem;
+    }
+
+    .romantic-actions {
+        margin-top: 0.5rem;
+    }
 
 }
 
-.hidden {
+
+/* ==========================================
+   21. END OF FOUNDATION
+========================================== */
+
+
+
+
+/* ==========================================
+   26. PHASE TWO — ROMANTIC COLOUR PALETTE
+========================================== */
+
+:root {
+    --midnight-burgundy: #260916;
+    --romantic-crimson: #a81843;
+    --glowing-rose: #ff8daa;
+    --celestial-gold: #ffd49a;
+    --ivory: #fff1e5;
+    --letter-dark: #210914;
+}
+
+
+/* ==========================================
+   27. INTERACTIVE BIRTHDAY CONTENT
+========================================== */
+
+.birthday-content {
+    pointer-events: auto;
+    bottom: 15%;
+}
+
+.romantic-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin-top: 22px;
+
+    pointer-events: auto;
+}
+
+
+/* ==========================================
+   28. LUXURY ROMANTIC BUTTONS
+========================================== */
+
+.romantic-button {
+    position: relative;
+
+    padding: 14px 25px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255, 212, 154, 0.7);
+
+    background: linear-gradient(
+        135deg,
+        #740c30,
+        #b51c4c,
+        #720b30
+    );
+
+    color: var(--ivory);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(14px, 1.5vw, 19px);
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 0 15px rgba(255, 70, 130, 0.45),
+        0 0 35px rgba(255, 160, 120, 0.15),
+        inset 0 0 12px rgba(255, 210, 220, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    animation: romanticButtonGlow 4s ease-in-out infinite;
+}
+
+.romantic-button:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        135deg,
+        #a81843,
+        #e54877,
+        #a81843
+    );
+
+    box-shadow:
+        0 0 22px rgba(255, 90, 150, 0.7),
+        0 0 45px rgba(255, 212, 154, 0.35);
+}
+
+.romantic-button:active {
+    transform: scale(0.96);
+}
+
+@keyframes romanticButtonGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(255, 70, 130, 0.35),
+            0 0 30px rgba(255, 160, 120, 0.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(255, 70, 130, 0.65),
+            0 0 45px rgba(255, 160, 120, 0.3);
+    }
+
+}
+
+
+/* ==========================================
+   29. LOVE LETTER OVERLAY
+========================================== */
+
+.letter-overlay[hidden] {
+    display: none !important;
+}
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(139, 28, 69, 0.6),
+            transparent 65%
+        ),
+        rgba(15, 3, 12, 0.88);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    animation: letterOverlayAppear 0.6s ease both;
+}
+
+@keyframes letterOverlayAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   30. CELESTIAL LOVE LETTER FRAME
+========================================== */
+
+.letter-frame {
+    position: relative;
+
+    width: min(850px, 100%);
+
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 55px 60px;
+
+    border-radius: 24px;
+
+    border: 2px solid var(--celestial-gold);
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255, 105, 150, 0.2),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(255, 180, 110, 0.14),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #450b22,
+            #260916 45%,
+            #190711
+        );
+
+    color: var(--ivory);
+
+    box-shadow:
+        0 0 12px rgba(255, 212, 154, 0.7),
+        0 0 35px rgba(255, 80, 140, 0.5),
+        0 0 75px rgba(255, 60, 120, 0.25),
+        inset 0 0 35px rgba(255, 105, 150, 0.12);
+
+    animation: letterReveal 0.8s ease both;
+
+    scrollbar-width: thin;
+    scrollbar-color: #e79ab1 #260916;
+}
+
+@keyframes letterReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* ==========================================
+   31. LETTER SCROLLBAR
+========================================== */
+
+.letter-frame::-webkit-scrollbar {
+    width: 7px;
+}
+
+.letter-frame::-webkit-scrollbar-track {
+    background: #260916;
+    border-radius: 10px;
+}
+
+.letter-frame::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #ffd49a,
+        #e34b7c
+    );
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   32. CLOSE LETTER BUTTON
+========================================== */
+
+.close-letter {
+    position: sticky;
+
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left: auto;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #731332;
+
+    border: 1px solid var(--celestial-gold);
+
+    color: var(--ivory);
+
+    font-size: 30px;
+    line-height: 1;
+
+    z-index: 5;
+
+    box-shadow:
+        0 0 15px rgba(255, 90, 150, 0.5);
+
+    transition: transform 0.3s ease;
+}
+
+.close-letter:hover {
+    transform: rotate(90deg);
+}
+
+
+/* ==========================================
+   33. CELESTIAL LETTER ORNAMENTS
+========================================== */
+
+.letter-ornament {
+    text-align: center;
+
+    color: var(--celestial-gold);
+
+    font-size: clamp(18px, 3vw, 28px);
+
+    letter-spacing: 5px;
+
+    margin: 18px 0;
+
+    text-shadow:
+        0 0 10px #ff9db6,
+        0 0 20px #ffd49a;
+}
+
+.letter-subtitle {
+    text-align: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: clamp(11px, 1.4vw, 15px);
+
+    color: var(--glowing-rose);
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   34. MY DEAREST MAYA
+========================================== */
+
+#letter-heading {
+    text-align: center;
+
+    font-size: clamp(32px, 5vw, 60px);
+
+    font-style: italic;
+
+    font-weight: normal;
+
+    color: var(--celestial-gold);
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 0 12px rgba(255, 212, 154, 0.6),
+        0 0 25px rgba(255, 100, 150, 0.5);
+}
+
+
+/* ==========================================
+   35. POETIC LETTER TYPOGRAPHY
+========================================== */
+
+.letter-body {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(17px, 1.8vw, 22px);
+
+    line-height: 1.85;
+
+    color: var(--ivory);
+
+    text-align: left;
+}
+
+.letter-body p {
+    margin-bottom: 24px;
+}
+
+.letter-body p::first-letter {
+    color: var(--celestial-gold);
+}
+
+
+/* ==========================================
+   36. CELESTIAL VERSE
+========================================== */
+
+.celestial-verse {
+    text-align: center;
+
+    font-style: italic;
+
+    color: var(--glowing-rose);
+
+    padding: 22px 10px;
+
+    border-top: 1px solid rgba(255, 212, 154, 0.4);
+
+    border-bottom: 1px solid rgba(255, 212, 154, 0.4);
+
+    text-shadow:
+        0 0 12px rgba(255, 100, 150, 0.5);
+}
+
+
+/* ==========================================
+   37. SPECIAL BIRTHDAY WISH
+========================================== */
+
+.birthday-wish {
+    text-align: center;
+
+    font-size: clamp(25px, 3.5vw, 40px);
+
+    font-style: italic;
+
+    font-weight: bold;
+
+    color: var(--celestial-gold);
+
+    text-shadow:
+        0 0 15px rgba(255, 212, 154, 0.6),
+        0 0 30px rgba(255, 80, 140, 0.5);
+}
+
+
+/* ==========================================
+   38. FORTUNE'S SIGNATURE
+========================================== */
+
+.letter-signature {
+    text-align: center;
+
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.letter-signature p {
+    color: var(--glowing-rose);
+
+    font-style: italic;
+
+    margin-bottom: 4px;
+}
+
+.letter-signature strong {
+    display: inline-block;
+
+    font-size: clamp(32px, 5vw, 55px);
+
+    font-style: italic;
+
+    color: var(--celestial-gold);
+
+    text-shadow:
+        0 0 15px rgba(255, 212, 154, 0.8),
+        0 0 30px rgba(255, 80, 140, 0.6);
+
+    animation: signatureGlow 3s ease-in-out infinite;
+}
+
+@keyframes signatureGlow {
+
+    0%, 100% {
+        opacity: 0.85;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   39. ANDROID LOVE LETTER DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .letter-overlay {
+        padding: 12px;
+    }
+
+    .letter-frame {
+        width: 100%;
+
+        max-height: 90vh;
+        max-height: 90dvh;
+
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .letter-body {
+        font-size: 17px;
+        line-height: 1.75;
+    }
+
+    .letter-body p {
+        margin-bottom: 20px;
+    }
+
+    .letter-subtitle {
+        letter-spacing: 2px;
+    }
+
+    .letter-ornament {
+        letter-spacing: 2px;
+    }
+
+    .romantic-actions {
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .romantic-button {
+        padding: 10px 16px;
+
+        font-size: 13px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .birthday-content {
+        bottom: 16%;
+        width: 88%;
+    }
+
+}
+
+
+/* ==========================================
+   40. SHORT SCREEN ADJUSTMENTS
+========================================== */
+
+@media (max-height: 500px) {
+
+    .letter-overlay {
+        padding: 10px;
+    }
+
+    .letter-frame {
+        max-height: 94vh;
+        padding: 20px 30px;
+    }
+
+    .romantic-actions {
+        margin-top: 8px;
+    }
+
+    .romantic-button {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   41. REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .romantic-button,
+    .letter-frame,
+    .letter-overlay,
+    .letter-signature strong {
+        animation: none !important;
+    }
+
+}
+
+
+/* ==========================================
+   END OF PHASE TWO CSS
+========================================== */
+
+
+/* ==========================================
+   PHASE THREE — ROYAL ROMANTIC FRAME
+   Additive visual enhancement
+========================================== */
+
+#royal-romantic-frame {
+
+    position: fixed;
+
+    inset: 10px;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    border: 1px solid
+        rgba(244, 207, 145, 0.22);
+
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 18px
+        rgba(244, 207, 145, 0.08);
+
+}
+
+
+/* ==========================================
+   GOLDEN CORNER ORNAMENTS
+========================================== */
+
+.royal-corner {
+
+    position: absolute;
+
+    width: clamp(55px, 8vw, 120px);
+
+    height: clamp(55px, 8vw, 120px);
+
+    color: #f4cf91;
+
+    opacity: 0.85;
+
+    filter:
+        drop-shadow(
+            0 0 6px rgba(255, 190, 100, 0.55)
+        );
+
+    animation:
+        royalCornerGlow 4s ease-in-out infinite;
+
+}
+
+
+/* ==========================================
+   CORNER POSITIONS
+========================================== */
+
+.corner-top-left {
+
+    top: 0;
+    left: 0;
+
+}
+
+.corner-top-right {
+
+    top: 0;
+    right: 0;
+
+    transform: scaleX(-1);
+
+}
+
+.corner-bottom-left {
+
+    bottom: 0;
+    left: 0;
+
+    transform: scaleY(-1);
+
+}
+
+.corner-bottom-right {
+
+    bottom: 0;
+    right: 0;
+
+    transform: scale(-1);
+
+}
+
+
+/* ==========================================
+   GOLDEN GLOW ANIMATION
+========================================== */
+
+@keyframes royalCornerGlow {
+
+    0% {
+
+        opacity: 0.55;
+
+        filter:
+            drop-shadow(
+                0 0 3px rgba(255, 190, 100, 0.3)
+            );
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        filter:
+            drop-shadow(
+                0 0 12px rgba(255, 190, 100, 0.8)
+            );
+
+    }
+
+    100% {
+
+        opacity: 0.55;
+
+        filter:
+            drop-shadow(
+                0 0 3px rgba(255, 190, 100, 0.3)
+            );
+
+    }
+
+}
+
+
+/* ==========================================
+   ANDROID AND SMALL SCREENS
+========================================== */
+
+@media (max-width: 768px) {
+
+    #royal-romantic-frame {
+
+        inset: 5px;
+
+    }
+
+    .royal-corner {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .royal-corner {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* =====================================
+   MAYA'S ROYAL BIRTHDAY CAKE
+===================================== */
+
+#mayaCakeOpen,
+#mayaCakeReplay {
+
+    border: 1px solid #ffd58a;
+
+    border-radius: 50px;
+
+    padding: 15px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #6b002c,
+        #c52362,
+        #850035
+    );
+
+    color: #fff3d6;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px #ff559977,
+        0 0 35px #ffd58a44;
+
+    transition: transform 0.3s ease;
+
+}
+
+#mayaCakeOpen {
+
+    position: fixed;
+
+    bottom: 85px;
+
+    right: 20px;
+
+    z-index: 9000;
+
+}
+
+#mayaCakeOpen:hover,
+#mayaCakeReplay:hover {
+
+    transform: scale(1.06);
+
+}
+
+#mayaCakeExperience[hidden],
+#mayaCakeReplay[hidden] {
 
     display: none !important;
 
 }
 
-
-/* ==========================================
-   04. OPENING CINEMATIC SCREEN
-========================================== */
-
-#welcome {
+#mayaCakeExperience {
 
     position: fixed;
 
     inset: 0;
 
-    width: 100%;
-
-    height: 100%;
+    z-index: 99999;
 
     display: flex;
 
-    justify-content: center;
-
-    align-items: center;
-
-    overflow: hidden;
-
-    isolation: isolate;
-
-    z-index: 1000;
-
-    background: var(--deep-black);
-
-}
-
-
-/* Romantic background */
-
-.welcome-background {
-
-    position: absolute;
-
-    inset: -20px;
-
-    z-index: -3;
-
-    background:
-
-        radial-gradient(
-            ellipse at 50% 35%,
-            rgba(175, 0, 63, 0.75),
-            transparent 55%
-        ),
-
-        radial-gradient(
-            ellipse at 15% 90%,
-            rgba(115, 0, 38, 0.65),
-            transparent 45%
-        ),
-
-        radial-gradient(
-            ellipse at 90% 80%,
-            rgba(125, 0, 48, 0.5),
-            transparent 45%
-        ),
-
-        linear-gradient(
-            145deg,
-            #100008,
-            #380015,
-            #080005
-        );
-
-    animation: backgroundBreathe 12s ease-in-out infinite alternate;
-
-}
-
-
-/* Golden romantic light */
-
-.welcome-glow {
-
-    position: absolute;
-
-    width: 65vw;
-
-    height: 65vw;
-
-    max-width: 900px;
-
-    max-height: 900px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(255, 73, 128, 0.25),
-        rgba(255, 30, 100, 0.08) 35%,
-        transparent 70%
-    );
-
-    filter: blur(45px);
-
-    animation: romanticGlow 5s ease-in-out infinite;
-
-    pointer-events: none;
-
-    z-index: -2;
-
-}
-
-
-/* ==========================================
-   05. WELCOME CONTENT
-========================================== */
-
-.welcome-content {
-
-    position: relative;
-
-    width: 92%;
-
-    max-width: 1050px;
-
-    padding: 35px 20px;
-
-    text-align: center;
-
-    animation: cinematicEntrance 2s ease-out both;
-
-}
-
-.royal-decoration {
-
-    color: var(--champagne-gold);
-
-    font-size: clamp(15px, 2.5vw, 26px);
-
-    letter-spacing: 5px;
-
-    margin-bottom: 20px;
-
-    text-shadow:
-
-        0 0 15px rgba(255, 200, 100, 0.6),
-
-        0 0 35px rgba(255, 180, 80, 0.3);
-
-    animation: goldenShimmer 4s ease-in-out infinite;
-
-}
-
-
-/* ==========================================
-   06. THE OPENING ROSE
-========================================== */
-
-.welcome-rose {
-
-    font-size: clamp(70px, 12vw, 145px);
-
-    line-height: 1.2;
-
-    margin: 10px 0 20px;
-
-    filter:
-
-        drop-shadow(0 0 12px rgba(255, 30, 90, 0.8))
-
-        drop-shadow(0 0 35px rgba(255, 30, 90, 0.5));
-
-    animation: roseFloat 4s ease-in-out infinite;
-
-}
-
-
-/* ==========================================
-   07. WELCOME TYPOGRAPHY
-========================================== */
-
-.welcome-subtitle {
-
-    font-family: var(--modern-font);
-
-    font-size: clamp(10px, 1.6vw, 15px);
-
-    font-weight: 600;
-
-    letter-spacing: 6px;
-
-    color: var(--champagne-gold);
-
-    margin-bottom: 15px;
-
-    text-transform: uppercase;
-
-}
-
-.welcome-title {
-
-    font-family: var(--script-font);
-
-    font-size: clamp(48px, 8.5vw, 115px);
-
-    font-weight: 400;
-
-    line-height: 1.15;
-
-    color: var(--ivory);
-
-    margin-bottom: 22px;
-
-    text-shadow:
-
-        0 0 12px rgba(255, 150, 185, 0.8),
-
-        0 0 35px rgba(255, 30, 100, 0.55),
-
-        0 0 65px rgba(255, 30, 100, 0.3);
-
-}
-
-.welcome-message {
-
-    max-width: 650px;
-
-    margin: 0 auto 35px;
-
-    font-family: var(--elegant-font);
-
-    font-size: clamp(20px, 2.8vw, 30px);
-
-    font-weight: 400;
-
-    line-height: 1.55;
-
-    color: var(--soft-pink);
-
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-
-}
-
-
-/* ==========================================
-   08. LUXURIOUS OPENING BUTTON
-========================================== */
-
-.romantic-button {
-
-    position: relative;
-
-    display: inline-flex;
-
     align-items: center;
 
     justify-content: center;
 
-    padding: 19px 38px;
+    overflow-y: auto;
 
-    border: 1px solid rgba(255, 215, 225, 0.6);
-
-    border-radius: 60px;
-
-    background: linear-gradient(
-        135deg,
-        #790027,
-        #c9004c,
-        #ff4b83
-    );
-
-    color: var(--white);
-
-    font-size: clamp(15px, 2vw, 20px);
-
-    font-weight: 600;
-
-    letter-spacing: 1px;
-
-    overflow: hidden;
-
-    box-shadow:
-
-        0 8px 30px rgba(160, 0, 55, 0.5),
-
-        0 0 25px rgba(255, 45, 110, 0.45),
-
-        inset 0 1px 2px rgba(255, 255, 255, 0.35);
-
-    transition:
-
-        transform 0.35s ease,
-
-        box-shadow 0.35s ease;
-
-    animation: buttonGlow 3s ease-in-out infinite;
-
-}
-
-.romantic-button::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: -50%;
-
-    left: -100%;
-
-    width: 50%;
-
-    height: 200%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.35),
-        transparent
-    );
-
-    transform: rotate(25deg);
-
-    animation: buttonShine 4s infinite;
-
-}
-
-.romantic-button:hover {
-
-    transform: translateY(-4px) scale(1.04);
-
-    box-shadow:
-
-        0 12px 35px rgba(255, 0, 80, 0.6),
-
-        0 0 40px rgba(255, 80, 140, 0.6);
-
-}
-
-.romantic-button:active {
-
-    transform: scale(0.97);
-
-}
-
-.bottom-decoration {
-
-    margin-top: 28px;
-
-    color: var(--champagne-gold);
-
-    font-size: 17px;
-
-    opacity: 0.8;
-
-}
-
-
-/* ==========================================
-   09. MAIN BIRTHDAY EXPERIENCE
-========================================== */
-
-#birthdayPage {
-
-    position: fixed;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    overflow: hidden;
-
-    background: var(--deep-black);
-
-    isolation: isolate;
-
-}
-
-
-/* ==========================================
-   10. FULL-SCREEN CINEMATIC GALLERY
-========================================== */
-
-#slideshow {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    overflow: hidden;
-
-    z-index: 0;
-
-}
-
-
-/* Individual photograph */
-
-.slide {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: cover;
-
-    object-position: center center;
-
-    opacity: 0;
-
-    transform: translateX(100%) scale(1.08);
-
-    transition:
-
-        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-
-        opacity 1.2s ease-in-out;
-
-    will-change: transform, opacity;
-
-    z-index: 0;
-
-}
-
-
-/* Current photograph */
-
-.slide.active {
-
-    opacity: 1;
-
-    transform: translateX(0) scale(1);
-
-    z-index: 2;
-
-}
-
-
-/* Previous photograph */
-
-.slide.previous {
-
-    opacity: 0;
-
-    transform: translateX(-100%) scale(1.08);
-
-    z-index: 1;
-
-}
-
-
-/* ==========================================
-   11. CINEMATIC LIGHTING
-========================================== */
-
-.overlay {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 3;
-
-    pointer-events: none;
-
-    background: linear-gradient(
-
-        to bottom,
-
-        rgba(15, 0, 8, 0.35) 0%,
-
-        rgba(15, 0, 8, 0.05) 20%,
-
-        rgba(15, 0, 8, 0.05) 38%,
-
-        rgba(15, 0, 8, 0.4) 65%,
-
-        rgba(15, 0, 8, 0.88) 100%
-
-    );
-
-}
-
-
-/* Darkened cinematic edges */
-
-.vignette {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 3;
-
-    pointer-events: none;
+    padding: 20px;
 
     background: radial-gradient(
-
         ellipse at center,
-
-        transparent 35%,
-
-        rgba(15, 0, 8, 0.15) 65%,
-
-        rgba(10, 0, 5, 0.65) 100%
-
+        #7c174d 0%,
+        #390923 45%,
+        #130411 100%
     );
 
-}
-
-
-/* Soft golden lighting */
-
-.golden-glow {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 3;
-
-    pointer-events: none;
-
-    background:
-
-        radial-gradient(
-            circle at 5% 10%,
-            rgba(255, 185, 90, 0.15),
-            transparent 35%
-        ),
-
-        radial-gradient(
-            circle at 95% 90%,
-            rgba(255, 50, 115, 0.2),
-            transparent 40%
-        );
-
-    animation: romanticGlow 6s ease-in-out infinite;
+    color: #fff1dc;
 
 }
 
+.maya-cake-scene {
 
-/* ==========================================
-   12. TOP HEADER
-========================================== */
+    position: relative;
 
-.birthday-header {
-
-    position: absolute;
-
-    top: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    padding: 22px 35px;
-
-    z-index: 20;
-
-}
-
-.header-left {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    padding: 10px 20px;
-
-    border-radius: 50px;
-
-    background: var(--glass);
-
-    border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(15px);
-
-    -webkit-backdrop-filter: blur(15px);
-
-}
-
-.header-heart {
-
-    font-size: 24px;
-
-    animation: heartbeat 1.6s infinite;
-
-}
-
-.header-name {
-
-    font-family: var(--elegant-font);
-
-    font-size: 23px;
-
-    font-weight: 600;
-
-    color: var(--ivory);
-
-    letter-spacing: 1px;
-
-}
-
-#fullscreenButton {
-
-    width: 48px;
-
-    height: 48px;
-
-    border-radius: 50%;
-
-    background: var(--glass);
-
-    border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(15px);
-
-    font-size: 25px;
-
-    transition: background 0.3s ease;
-
-}
-
-#fullscreenButton:hover {
-
-    background: var(--crimson);
-
-}
-
-
-/* ==========================================
-   13. MAIN BIRTHDAY MESSAGE
-========================================== */
-
-.birthday-message {
-
-    position: absolute;
-
-    left: 50%;
-
-    bottom: 190px;
-
-    transform: translateX(-50%);
-
-    width: 90%;
-
-    max-width: 950px;
+    width: min(100%, 650px);
 
     text-align: center;
 
-    z-index: 10;
-
-    pointer-events: none;
-
-    animation: messageEntrance 2s ease-out both;
+    padding: 35px 15px;
 
 }
 
-.message-decoration {
+.maya-cake-scene h2 {
 
-    color: var(--champagne-gold);
+    font-family: Georgia, serif;
 
-    font-size: clamp(16px, 2.5vw, 25px);
+    font-size: clamp(30px, 6vw, 65px);
 
-    letter-spacing: 4px;
-
-    margin-bottom: 10px;
-
-    text-shadow: 0 0 15px rgba(255, 190, 100, 0.7);
-
-}
-
-.small-title {
-
-    font-family: var(--modern-font);
-
-    font-size: clamp(10px, 1.5vw, 15px);
-
-    letter-spacing: 5px;
-
-    font-weight: 600;
-
-    color: var(--champagne-gold);
-
-    margin-bottom: 8px;
-
-    text-transform: uppercase;
-
-}
-
-.birthday-title {
-
-    font-family: var(--elegant-font);
-
-    font-size: clamp(42px, 6.5vw, 90px);
-
-    font-weight: 500;
-
-    line-height: 1.05;
-
-    color: var(--ivory);
+    color: #ffe1a1;
 
     text-shadow:
+        0 0 15px #ffb74d,
+        0 0 35px #ff7e9e;
 
-        0 3px 10px rgba(0, 0, 0, 0.8),
-
-        0 0 25px rgba(255, 80, 135, 0.6);
-
-}
-
-.birthday-name {
-
-    display: block;
-
-    font-family: var(--script-font);
-
-    font-size: clamp(75px, 12vw, 160px);
-
-    font-weight: 400;
-
-    line-height: 1.1;
-
-    color: var(--soft-pink);
-
-    text-shadow:
-
-        0 0 15px rgba(255, 130, 170, 0.9),
-
-        0 0 35px rgba(255, 40, 105, 0.6),
-
-        0 0 60px rgba(255, 40, 105, 0.35);
+    margin: 0 0 15px;
 
 }
 
-.love-message {
+#mayaCakeMessage {
 
-    max-width: 750px;
+    font-family: Georgia, serif;
 
-    margin: 12px auto 0;
+    font-size: clamp(16px, 3vw, 23px);
 
-    font-family: var(--elegant-font);
-
-    font-size: clamp(19px, 2.5vw, 29px);
-
-    line-height: 1.45;
-
-    font-weight: 500;
-
-    color: var(--ivory);
-
-    text-shadow:
-
-        0 2px 8px rgba(0, 0, 0, 0.95),
-
-        0 0 15px rgba(0, 0, 0, 0.7);
+    color: #ffe0eb;
 
 }
 
-.message-heart {
+#mayaCakeClose {
 
-    font-size: 28px;
+    position: fixed;
 
-    margin-top: 10px;
+    top: 20px;
 
-    animation: heartbeat 1.6s infinite;
-
-}
-
-
-/* ==========================================
-   14. FLOATING HEARTS
-========================================== */
-
-#particles {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 4;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-}
-
-.particle {
-
-    position: absolute;
-
-    bottom: -70px;
-
-    user-select: none;
-
-    pointer-events: none;
-
-    filter:
-
-        drop-shadow(0 0 8px rgba(255, 35, 100, 0.7));
-
-    animation: floatingHeart 8s linear forwards;
-
-}
-
-
-/* ==========================================
-   15. SPARKLES
-========================================== */
-
-#sparkles {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 4;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-}
-
-.sparkle {
-
-    position: absolute;
-
-    width: 5px;
-
-    height: 5px;
-
-    border-radius: 50%;
-
-    background: var(--champagne-gold);
-
-    box-shadow:
-
-        0 0 8px var(--champagne-gold),
-
-        0 0 15px var(--rose-pink);
-
-    animation: sparkleTwinkle 3s infinite;
-
-}
-
-
-/* ==========================================
-   16. ROSE PETALS
-========================================== */
-
-#rose-petals {
-
-    position: absolute;
-
-    inset: 0;
-
-    z-index: 4;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-}
-
-.petal {
-
-    position: absolute;
-
-    top: -40px;
-
-    width: 18px;
-
-    height: 26px;
-
-    border-radius: 70% 10% 70% 20%;
-
-    background: linear-gradient(
-        135deg,
-        #ff658c,
-        #b00036,
-        #61001e
-    );
-
-    box-shadow: 0 0 10px rgba(255, 20, 80, 0.3);
-
-    animation: fallingPetal 9s linear forwards;
-
-}
-
-
-/* ==========================================
-   17. FIREWORKS CANVAS
-========================================== */
-
-#fireworks {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    z-index: 5;
-
-    pointer-events: none;
-
-}
-
-
-/* ==========================================
-   18. PHOTOGRAPH NAVIGATION
-========================================== */
-
-.gallery-controls {
-
-    position: absolute;
-
-    bottom: 90px;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    z-index: 25;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 20px;
-
-    padding: 10px 20px;
-
-    border-radius: 60px;
-
-    background: var(--glass);
-
-    border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(18px);
-
-    -webkit-backdrop-filter: blur(18px);
-
-    box-shadow:
-
-        0 5px 25px rgba(0, 0, 0, 0.4),
-
-        0 0 15px rgba(255, 40, 100, 0.15);
-
-}
-
-.gallery-controls button {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
+    right: 20px;
 
     width: 45px;
 
@@ -1117,33 +1574,23 @@ button:disabled {
 
     border-radius: 50%;
 
-    background: linear-gradient(
-        135deg,
-        var(--crimson),
-        var(--rose-red)
-    );
+    border: 1px solid #ffd58a;
 
-    border: 1px solid rgba(255, 210, 225, 0.4);
+    background: #500c32;
 
-    color: var(--white);
+    color: white;
 
-    font-size: 21px;
+    font-size: 22px;
 
-    transition: all 0.3s ease;
+    cursor: pointer;
 
 }
 
-.gallery-controls button:hover {
+.maya-cake-art {
 
-    transform: scale(1.12);
+    width: min(90%, 380px);
 
-    background: var(--rose-red);
-
-    box-shadow: 0 0 18px rgba(255, 50, 110, 0.7);
-
-}
-
-.photo-information {
+    margin: 35px auto;
 
     display: flex;
 
@@ -1151,1373 +1598,668 @@ button:disabled {
 
     align-items: center;
 
-    gap: 3px;
-
-    min-width: 95px;
-
-}
-
-.photo-label {
-
-    font-family: var(--modern-font);
-
-    font-size: 9px;
-
-    font-weight: 600;
-
-    letter-spacing: 2px;
-
-    color: var(--champagne-gold);
-
-}
-
-#photoCounter {
-
-    font-family: var(--elegant-font);
-
-    font-size: 20px;
-
-    font-weight: 600;
-
-    color: var(--white);
-
-}
-
-
-/* ==========================================
-   19. SLIDESHOW PROGRESS BAR
-========================================== */
-
-.slideshow-progress {
-
-    position: absolute;
-
-    bottom: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    height: 4px;
-
-    background: rgba(255, 255, 255, 0.15);
-
-    z-index: 30;
-
-}
-
-#progressBar {
-
-    width: 0;
-
-    height: 100%;
-
-    background: linear-gradient(
-        90deg,
-        var(--crimson),
-        var(--rose-pink),
-        var(--champagne-gold)
+    filter: drop-shadow(
+        0 15px 25px #ff4c9b55
     );
 
-    box-shadow: 0 0 12px var(--rose-pink);
-
 }
 
-
-/* ==========================================
-   20. ROMANTIC MUSIC PLAYER
-========================================== */
-
-.music-controls {
-
-    position: absolute;
-
-    left: 25px;
-
-    bottom: 22px;
-
-    z-index: 25;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 14px;
-
-    padding: 12px 18px;
-
-    border-radius: 25px;
-
-    background: var(--glass);
-
-    border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(20px);
-
-    -webkit-backdrop-filter: blur(20px);
-
-    box-shadow:
-
-        0 5px 25px rgba(0, 0, 0, 0.35),
-
-        0 0 20px rgba(255, 30, 100, 0.12);
-
-}
-
-.music-icon {
+.maya-candles {
 
     display: flex;
 
     justify-content: center;
 
-    align-items: center;
+    align-items: flex-end;
 
-    width: 48px;
+    gap: clamp(10px, 3vw, 22px);
 
-    height: 48px;
-
-    border-radius: 50%;
-
-    background: linear-gradient(
-        135deg,
-        var(--burgundy),
-        var(--rose-red)
-    );
-
-    font-size: 23px;
-
-    animation: musicPulse 2.5s ease-in-out infinite;
+    padding-top: 40px;
 
 }
 
-.music-information {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 5px;
-
-}
-
-.music-label {
-
-    font-size: 9px;
-
-    font-weight: 600;
-
-    letter-spacing: 1.8px;
-
-    color: var(--champagne-gold);
-
-}
-
-#songName {
-
-    font-family: var(--elegant-font);
-
-    font-size: 19px;
-
-    font-weight: 600;
-
-    color: var(--ivory);
-
-}
-
-.music-buttons {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-}
-
-.music-buttons button {
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    width: 36px;
-
-    height: 36px;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.12);
-
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
-    font-size: 16px;
-
-    transition: all 0.3s ease;
-
-}
-
-.music-buttons button:hover {
-
-    background: var(--rose-red);
-
-    transform: scale(1.1);
-
-}
-
-#musicButton {
-
-    width: 44px;
-
-    height: 44px;
-
-    background: linear-gradient(
-        135deg,
-        var(--crimson),
-        var(--rose-red)
-    );
-
-}
-
-
-/* ==========================================
-   21. LOVE LETTER BUTTON
-========================================== */
-
-.letter-button {
-
-    position: absolute;
-
-    right: 25px;
-
-    bottom: 28px;
-
-    z-index: 25;
-
-    padding: 15px 24px;
-
-    border-radius: 50px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(90, 0, 35, 0.9),
-        rgba(175, 0, 65, 0.85)
-    );
-
-    border: 1px solid rgba(255, 210, 225, 0.5);
-
-    backdrop-filter: blur(15px);
-
-    -webkit-backdrop-filter: blur(15px);
-
-    font-family: var(--elegant-font);
-
-    font-size: 21px;
-
-    font-weight: 600;
-
-    color: var(--ivory);
-
-    box-shadow:
-
-        0 0 20px rgba(255, 30, 100, 0.3);
-
-    transition: all 0.35s ease;
-
-}
-
-.letter-button:hover {
-
-    transform: translateY(-5px);
-
-    box-shadow:
-
-        0 0 30px rgba(255, 50, 120, 0.6);
-
-}
-
-
-/* ==========================================
-   22. LOVE LETTER OVERLAY
-========================================== */
-
-.letter-overlay {
-
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 100;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 20px;
-
-    background: rgba(12, 0, 6, 0.82);
-
-    backdrop-filter: blur(12px);
-
-    -webkit-backdrop-filter: blur(12px);
-
-}
-
-
-/* ==========================================
-   23. PREMIUM LETTER PAPER
-========================================== */
-
-.letter-paper {
+.maya-candle {
 
     position: relative;
 
-    width: 100%;
+    width: 17px;
 
-    max-width: 720px;
+    height: 65px;
 
-    max-height: 85vh;
+    padding: 0;
 
-    overflow-y: auto;
+    border: none;
 
-    padding: 45px 50px;
+    border-radius: 5px 5px 0 0;
 
-    border-radius: 18px;
-
-    color: #4b1526;
-
-    background: linear-gradient(
-
-        145deg,
-
-        #fff9ef,
-
-        #f8e7d4,
-
-        #fff3e7
-
+    background: repeating-linear-gradient(
+        45deg,
+        #fff1c2 0px,
+        #fff1c2 7px,
+        #d82d70 7px,
+        #d82d70 14px
     );
 
-    border: 2px solid var(--luxury-gold);
+    cursor: pointer;
+
+}
+
+.maya-flame {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 100%;
+
+    width: 19px;
+
+    height: 31px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    background: radial-gradient(
+        ellipse at bottom,
+        white,
+        #fff18a 30%,
+        #ff9d00 65%,
+        #ff4200 100%
+    );
 
     box-shadow:
+        0 0 15px #ffbf3f,
+        0 0 35px #ff8c00,
+        0 0 55px #ffcc6688;
 
-        0 0 0 6px rgba(212, 175, 55, 0.2),
+    transform: translateX(-50%);
 
-        0 0 50px rgba(255, 80, 130, 0.35),
-
-        0 20px 80px rgba(0, 0, 0, 0.6);
-
-    animation: letterOpen 0.7s ease-out both;
-
-}
-
-.letter-paper::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 12px;
-
-    border: 1px solid rgba(160, 100, 50, 0.35);
-
-    border-radius: 10px;
-
-    pointer-events: none;
+    animation: mayaFlameFlicker 0.7s infinite alternate;
 
 }
 
-.close-letter {
+@keyframes mayaFlameFlicker {
 
-    position: absolute;
+    from {
+        transform: translateX(-50%) scale(1);
+    }
 
-    top: 15px;
+    to {
+        transform: translateX(-50%) scale(0.85, 1.15);
+    }
 
-    right: 15px;
+}
 
-    width: 38px;
+.maya-candle.maya-extinguished .maya-flame {
 
-    height: 38px;
+    display: none;
+
+}
+
+.maya-cake-tier {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    border-radius: 12px 12px 5px 5px;
+
+    border-top: 9px solid #fff0dd;
+
+    box-shadow:
+        inset 0 -12px 18px #8b164c55,
+        inset 0 5px 10px #ffffff66;
+
+    color: #fff1cf;
+
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+    text-shadow: 0 2px 4px #6b002c;
+
+}
+
+.maya-tier-one {
+
+    width: 48%;
+
+    height: 75px;
+
+    font-size: 23px;
+
+    background: linear-gradient(
+        90deg,
+        #a90c4d,
+        #ff8db4,
+        #c82068
+    );
+
+}
+
+.maya-tier-two {
+
+    width: 72%;
+
+    height: 90px;
+
+    font-size: 32px;
+
+    background: linear-gradient(
+        90deg,
+        #a71953,
+        #ffb1ce,
+        #d52c71
+    );
+
+}
+
+.maya-tier-three {
+
+    width: 96%;
+
+    height: 100px;
+
+    font-size: clamp(14px, 3vw, 21px);
+
+    background: linear-gradient(
+        90deg,
+        #8e093e,
+        #ed548d,
+        #a70c48
+    );
+
+}
+
+.maya-cake-plate {
+
+    width: 110%;
+
+    height: 15px;
 
     border-radius: 50%;
 
-    background: var(--burgundy);
+    background: linear-gradient(
+        #fff3c4,
+        #b47a28,
+        #ffe6a0
+    );
 
-    color: var(--white);
-
-    font-size: 19px;
-
-    z-index: 2;
-
-}
-
-.letter-rose {
-
-    text-align: center;
-
-    font-size: 60px;
-
-    margin-bottom: 10px;
-
-    filter: drop-shadow(0 3px 5px rgba(100, 0, 30, 0.3));
+    box-shadow: 0 5px 15px #0008;
 
 }
 
-.letter-subtitle {
+.maya-celebration-spark {
 
-    text-align: center;
+    position: fixed;
 
-    font-family: var(--modern-font);
+    pointer-events: none;
 
-    font-size: 11px;
+    z-index: 100000;
 
-    font-weight: 700;
+    font-size: 23px;
 
-    letter-spacing: 4px;
-
-    color: #9b6b2d;
-
-    margin-bottom: 15px;
+    animation: mayaSparkFall 3s linear forwards;
 
 }
 
-.letter-title {
-
-    text-align: center;
-
-    font-family: var(--script-font);
-
-    font-size: clamp(40px, 6vw, 65px);
-
-    font-weight: 400;
-
-    color: var(--crimson);
-
-    margin-bottom: 25px;
-
-}
-
-.letter-body {
-
-    font-family: var(--elegant-font);
-
-    font-size: clamp(20px, 2.5vw, 26px);
-
-    line-height: 1.65;
-
-    font-weight: 500;
-
-    text-align: left;
-
-}
-
-.letter-body p {
-
-    margin-bottom: 18px;
-
-}
-
-.letter-signature {
-
-    margin-top: 25px;
-
-    text-align: right;
-
-    font-family: var(--script-font);
-
-    font-size: 35px;
-
-    color: var(--crimson);
-
-}
-
-.letter-decoration {
-
-    text-align: center;
-
-    margin-top: 20px;
-
-    color: #9b6b2d;
-
-    font-size: 20px;
-
-}
-
-
-/* ==========================================
-   24. ANIMATION LIBRARY
-========================================== */
-
-@keyframes backgroundBreathe {
-
-    from {
-
-        transform: scale(1);
-
-    }
-
-    to {
-
-        transform: scale(1.12);
-
-    }
-
-}
-
-
-@keyframes romanticGlow {
-
-    0%, 100% {
-
-        opacity: 0.55;
-
-    }
-
-    50% {
-
-        opacity: 1;
-
-    }
-
-}
-
-
-@keyframes cinematicEntrance {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(40px) scale(0.95);
-
-        filter: blur(8px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0) scale(1);
-
-        filter: blur(0);
-
-    }
-
-}
-
-
-@keyframes roseFloat {
-
-    0%, 100% {
-
-        transform: translateY(0) rotate(-4deg);
-
-    }
-
-    50% {
-
-        transform: translateY(-15px) rotate(4deg);
-
-    }
-
-}
-
-
-@keyframes goldenShimmer {
-
-    0%, 100% {
-
-        opacity: 0.65;
-
-    }
-
-    50% {
-
-        opacity: 1;
-
-    }
-
-}
-
-
-@keyframes buttonGlow {
-
-    0%, 100% {
-
-        box-shadow:
-
-            0 0 20px rgba(255, 40, 100, 0.4);
-
-    }
-
-    50% {
-
-        box-shadow:
-
-            0 0 40px rgba(255, 40, 100, 0.8);
-
-    }
-
-}
-
-
-@keyframes buttonShine {
+@keyframes mayaSparkFall {
 
     0% {
-
-        left: -100%;
-
-    }
-
-    50%, 100% {
-
-        left: 150%;
-
-    }
-
-}
-
-
-@keyframes heartbeat {
-
-    0%, 100% {
-
-        transform: scale(1);
-
-    }
-
-    15% {
-
-        transform: scale(1.18);
-
-    }
-
-    30% {
-
-        transform: scale(1);
-
-    }
-
-    45% {
-
-        transform: scale(1.12);
-
-    }
-
-}
-
-
-@keyframes floatingHeart {
-
-    0% {
-
-        transform: translateY(0) rotate(0deg);
-
-        opacity: 0;
-
-    }
-
-    15% {
-
-        opacity: 0.9;
-
-    }
-
-    85% {
-
-        opacity: 0.7;
-
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
     }
 
     100% {
-
-        transform: translateY(-115vh) rotate(360deg);
-
+        transform: translateY(110vh) rotate(360deg);
         opacity: 0;
-
     }
 
 }
 
+@media (max-width: 600px) {
 
-@keyframes sparkleTwinkle {
+    #mayaCakeOpen {
 
-    0%, 100% {
+        bottom: 75px;
 
-        opacity: 0.2;
+        right: 12px;
 
-        transform: scale(0.5);
-
-    }
-
-    50% {
-
-        opacity: 1;
-
-        transform: scale(1.8);
-
-    }
-
-}
-
-
-@keyframes fallingPetal {
-
-    0% {
-
-        transform: translateY(0) rotate(0deg);
-
-        opacity: 0;
-
-    }
-
-    10% {
-
-        opacity: 0.9;
-
-    }
-
-    50% {
-
-        transform: translateY(55vh)
-
-                   translateX(70px)
-
-                   rotate(180deg);
-
-    }
-
-    100% {
-
-        transform: translateY(115vh)
-
-                   translateX(-50px)
-
-                   rotate(360deg);
-
-        opacity: 0;
-
-    }
-
-}
-
-
-@keyframes musicPulse {
-
-    0%, 100% {
-
-        transform: scale(1);
-
-    }
-
-    50% {
-
-        transform: scale(1.08);
-
-    }
-
-}
-
-
-@keyframes messageEntrance {
-
-    from {
-
-        opacity: 0;
-
-        transform: translate(-50%, 35px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translate(-50%, 0);
-
-    }
-
-}
-
-
-@keyframes letterOpen {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(30px) scale(0.94);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0) scale(1);
-
-    }
-
-}
-
-
-/* ==========================================
-   25. TABLET RESPONSIVE DESIGN
-========================================== */
-
-@media screen and (max-width: 1000px) {
-
-    .birthday-message {
-
-        bottom: 185px;
-
-    }
-
-    .music-controls {
-
-        left: 15px;
-
-        bottom: 15px;
-
-        gap: 9px;
-
-        padding: 10px 12px;
-
-    }
-
-    .letter-button {
-
-        right: 15px;
-
-        bottom: 20px;
-
-        font-size: 18px;
-
-        padding: 12px 18px;
-
-    }
-
-    .birthday-header {
-
-        padding: 15px 20px;
-
-    }
-
-}
-
-
-/* ==========================================
-   26. MOBILE PHONE DESIGN
-========================================== */
-
-@media screen and (max-width: 600px) {
-
-    .welcome-content {
-
-        width: 94%;
-
-        padding: 20px 12px;
-
-    }
-
-    .welcome-title {
-
-        font-size: clamp(48px, 12vw, 75px);
-
-    }
-
-    .welcome-subtitle {
-
-        letter-spacing: 3px;
-
-    }
-
-    .welcome-message {
-
-        font-size: 21px;
-
-        line-height: 1.4;
-
-    }
-
-    .welcome-rose {
-
-        font-size: 80px;
-
-    }
-
-    .romantic-button {
-
-        padding: 16px 25px;
-
-        font-size: 16px;
-
-    }
-
-    .birthday-header {
-
-        padding: 12px;
-
-    }
-
-    .header-left {
-
-        padding: 8px 12px;
-
-        gap: 7px;
-
-    }
-
-    .header-name {
-
-        font-size: 17px;
-
-    }
-
-    .header-heart {
-
-        font-size: 18px;
-
-    }
-
-    #fullscreenButton {
-
-        width: 38px;
-
-        height: 38px;
-
-        font-size: 20px;
-
-    }
-
-    .slide {
-
-        object-fit: contain;
-
-        object-position: center;
-
-        background: #100008;
-
-    }
-
-    .birthday-message {
-
-        width: 94%;
-
-        bottom: 190px;
-
-    }
-
-    .birthday-title {
-
-        font-size: 42px;
-
-    }
-
-    .birthday-name {
-
-        font-size: 85px;
-
-    }
-
-    .small-title {
-
-        font-size: 9px;
-
-        letter-spacing: 2px;
-
-    }
-
-    .love-message {
-
-        font-size: 18px;
-
-        line-height: 1.3;
-
-    }
-
-    .message-heart {
-
-        font-size: 20px;
-
-        margin-top: 5px;
-
-    }
-
-    .message-decoration {
-
-        font-size: 15px;
-
-        margin-bottom: 5px;
-
-    }
-
-    .gallery-controls {
-
-        bottom: 120px;
-
-        padding: 7px 14px;
-
-        gap: 12px;
-
-    }
-
-    .gallery-controls button {
-
-        width: 36px;
-
-        height: 36px;
-
-        font-size: 17px;
-
-    }
-
-    .photo-label {
-
-        font-size: 8px;
-
-    }
-
-    .music-controls {
-
-        left: 50%;
-
-        bottom: 10px;
-
-        transform: translateX(-50%);
-
-        width: max-content;
-
-        max-width: 95%;
-
-        gap: 8px;
-
-        padding: 8px 10px;
-
-        border-radius: 18px;
-
-    }
-
-    .music-icon {
-
-        width: 34px;
-
-        height: 34px;
-
-        font-size: 17px;
-
-    }
-
-    .music-label {
-
-        font-size: 7px;
-
-        letter-spacing: 1px;
-
-    }
-
-    #songName {
-
-        font-size: 15px;
-
-    }
-
-    .music-buttons {
-
-        gap: 5px;
-
-    }
-
-    .music-buttons button {
-
-        width: 29px;
-
-        height: 29px;
+        padding: 12px 17px;
 
         font-size: 13px;
 
     }
 
-    #musicButton {
+    .maya-cake-scene {
 
-        width: 35px;
-
-        height: 35px;
+        padding: 15px 0;
 
     }
 
-    .letter-button {
+}
 
-        right: 50%;
 
-        bottom: 70px;
 
-        transform: translateX(50%);
 
-        padding: 9px 17px;
 
-        font-size: 16px;
 
-        white-space: nowrap;
+
+
+/* =====================================
+   MAYA'S INTERACTIVE HEART OF GOLD
+===================================== */
+
+#mayaGoldenHeartArea {
+
+    position: fixed;
+
+    right: 30px;
+    top: 42%;
+
+    z-index: 8000;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    pointer-events: none;
+
+}
+
+
+/* THE GOLDEN HEART BUTTON */
+
+#mayaGoldenHeart {
+
+    position: relative;
+
+    width: 95px;
+    height: 95px;
+
+    border: none;
+    background: transparent;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* GOLDEN HEART */
+
+.golden-heart-symbol {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 75px;
+
+    line-height: 1;
+
+    color: #ffd56b;
+
+    text-shadow:
+        0 0 8px #fff2b5,
+        0 0 20px #ffb52e,
+        0 0 40px #ff6b00,
+        0 0 65px #ff4081;
+
+    animation: mayaHeartBeat 1.5s infinite;
+
+}
+
+
+/* MAGICAL HALO */
+
+.golden-heart-halo {
+
+    position: absolute;
+
+    inset: 5px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #ffd70066,
+        #ff408133,
+        transparent 70%
+    );
+
+    animation: mayaHeartHalo 2s infinite;
+
+}
+
+
+/* HEARTBEAT ANIMATION */
+
+@keyframes mayaHeartBeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* HALO ANIMATION */
+
+@keyframes mayaHeartHalo {
+
+    0%, 100% {
+
+        transform: scale(1);
+        opacity: 0.6;
 
     }
 
-    .letter-button:hover {
+    50% {
 
-        transform: translateX(50%);
-
-    }
-
-    .letter-paper {
-
-        padding: 35px 25px;
-
-        max-height: 82vh;
+        transform: scale(1.4);
+        opacity: 1;
 
     }
 
-    .letter-body {
+}
 
-        font-size: 20px;
+
+/* PERSONAL MESSAGE */
+
+#mayaHeartMessage {
+
+    color: #ffe4a6;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px #ffb347,
+        0 0 20px #ff4081;
+
+    opacity: 0.9;
+
+}
+
+
+/* PARTICLE CONTAINER */
+
+#mayaHeartEffects {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 99990;
+
+}
+
+
+/* MAGICAL PARTICLES */
+
+.maya-heart-particle {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    font-size: 25px;
+
+    animation: mayaHeartBurst
+        2.5s ease-out forwards;
+
+}
+
+
+/* BURST ANIMATION */
+
+@keyframes mayaHeartBurst {
+
+    0% {
+
+        transform:
+            translate(0, 0)
+            scale(0.5);
+
+        opacity: 1;
 
     }
 
-    .letter-rose {
+    40% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+            translate(
+                var(--heart-x),
+                var(--heart-y)
+            )
+            scale(1.5)
+            rotate(180deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    #mayaGoldenHeartArea {
+
+        right: 8px;
+        top: 36%;
+
+    }
+
+    #mayaGoldenHeart {
+
+        width: 60px;
+        height: 60px;
+
+    }
+
+    .golden-heart-symbol {
 
         font-size: 45px;
 
     }
 
-}
+    #mayaHeartMessage {
 
-
-/* ==========================================
-   27. SMALL SCREEN ADJUSTMENTS
-========================================== */
-
-@media screen and (max-height: 600px) {
-
-    .welcome-rose {
-
-        font-size: 55px;
-
-        margin: 0;
-
-    }
-
-    .welcome-title {
-
-        font-size: 48px;
-
-        margin-bottom: 8px;
-
-    }
-
-    .welcome-message {
-
-        font-size: 18px;
-
-        margin-bottom: 15px;
-
-    }
-
-    .royal-decoration,
-
-    .bottom-decoration {
-
-        display: none;
-
-    }
-
-    .birthday-message {
-
-        bottom: 110px;
-
-    }
-
-    .birthday-name {
-
-        font-size: 55px;
-
-    }
-
-    .birthday-title {
-
-        font-size: 35px;
-
-    }
-
-    .love-message {
-
-        font-size: 16px;
-
-    }
-
-    .message-heart {
-
-        display: none;
+        font-size: 10px;
 
     }
 
 }
 
 
-/* ==========================================
-   28. ACCESSIBILITY
-========================================== */
 
-@media (prefers-reduced-motion: reduce) {
 
-    *,
 
-    *::before,
 
-    *::after {
 
-        animation-duration: 0.01ms !important;
 
-        animation-iteration-count: 1 !important;
 
-        transition-duration: 0.01ms !important;
 
-        scroll-behavior: auto !important;
+/* =====================================
+   ENCHANTED BUTTERFLY EXPERIENCE
+===================================== */
 
-    }
+#mayaButterfly {
+    position: fixed;
+    left: 20px;
+    top: 40%;
+    z-index: 8500;
 
+    width: 75px;
+    height: 75px;
+
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+
+    font-size: 48px;
+
+    background: radial-gradient(
+        circle,
+        #ffb5e066,
+        #d44aff33,
+        transparent 75%
+    );
+
+    filter: drop-shadow(0 0 12px #ff91df);
+
+    animation: mayaButterflyFloat 3s infinite ease-in-out;
 }
 
-/* ==========================================
-   CINEMATIC PHOTOGRAPH ZOOM
-========================================== */
-
-.slide.active {
-
-    animation: cinematicPhotoZoom 6s ease-out forwards;
-
-}
-
-@keyframes cinematicPhotoZoom {
-
-    from {
-
-        transform: translateX(0) scale(1);
-
-    }
-
-    to {
-
-        transform: translateX(0) scale(1.12);
-
-    }
-
-}
-
-/* Smooth photographic presentation */
-
-.slide {
-
-    object-fit: cover;
-
-    object-position: center;
-
-}
-
-/* Mobile photograph presentation */
-
-@media screen and (max-width: 600px) {
-
-    .slide {
-
-        object-fit: contain;
-
-        background-color: #100008;
-
-    }
-
-}
-
-
-
-/* ==========================================
-   REALISTIC MAYA ROSE
-========================================== */
-
-.welcome-rose {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 10px auto 20px;
-}
-
-.realistic-rose {
-    width: clamp(130px, 25vw, 280px);
-    max-height: 30vh;
-    height: auto;
-    object-fit: contain;
-
-    filter:
-        drop-shadow(0 0 15px rgba(255, 0, 70, 0.6))
-        drop-shadow(0 0 35px rgba(180, 0, 50, 0.4));
-
-    animation: realisticRoseFloat 5s ease-in-out infinite;
-}
-
-@keyframes realisticRoseFloat {
+@keyframes mayaButterflyFloat {
     0%, 100% {
-        transform: translateY(0) rotate(-3deg);
+        transform: translateY(0) rotate(-8deg);
     }
 
     50% {
-        transform: translateY(-12px) rotate(3deg);
+        transform: translateY(-15px) rotate(8deg);
     }
 }
 
-/* REALISTIC FALLING FLOWERS */
+#mayaButterflyEffects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99995;
+}
 
-#rose-petals .petal {
+.mayaFlyingButterfly {
     position: absolute;
-    top: -100px;
-
-    background-color: transparent;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border-radius: 0;
-    box-shadow: none;
     pointer-events: none;
 
-    animation: realisticPetalFall 10s linear forwards;
+    filter: drop-shadow(0 0 8px #ffb6ed);
+
+    animation: mayaButterflyFlight
+        3s ease-out forwards;
 }
 
-@keyframes realisticPetalFall {
+@keyframes mayaButterflyFlight {
     0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
+        transform: translate(0, 0) scale(0.3);
         opacity: 1;
     }
 
     30% {
-        transform: translate3d(45px, 30vh, 0)
-                   rotate(90deg);
+        opacity: 1;
     }
 
     60% {
-        transform: translate3d(-35px, 65vh, 0)
-                   rotate(220deg);
+        transform:
+            translate(
+                calc(var(--fly-x) * 0.6),
+                calc(var(--fly-y) * 0.6)
+            )
+            scale(1.3)
+            rotate(25deg);
+        opacity: 1;
     }
 
     100% {
-        transform: translate3d(70px, 120vh, 0)
-                   rotate(360deg);
+        transform:
+            translate(var(--fly-x), var(--fly-y))
+            scale(0.4)
+            rotate(-30deg);
         opacity: 0;
+    }
+}
+
+.mayaButterflyRing {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+
+    border: 3px solid #ffcced;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px #ff75cb,
+        inset 0 0 15px #ffd68a;
+
+    animation: mayaButterflyShockwave
+        1.5s ease-out forwards;
+}
+
+@keyframes mayaButterflyShockwave {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(20);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    #mayaButterfly {
+        left: 8px;
+        width: 52px;
+        height: 52px;
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mayaButterfly,
+    .mayaFlyingButterfly,
+    .mayaButterflyRing {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
     }
 }

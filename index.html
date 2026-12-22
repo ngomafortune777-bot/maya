@@ -1,83 +1,367 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#190008">
+    <meta name="theme-color" content="#260914">
 
-    <title>Happy Birthday Maya ❤️</title>
+    <title>Happy Birthday Maya | Fortune</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
+
+
+
+
+
+
+
+
+    
+
     <!-- =====================================
-         ROMANTIC OPENING SCREEN
+         01. CINEMATIC PHOTOGRAPH BACKGROUND
     ====================================== -->
 
-    <section id="welcome">
+    <div id="cinematic-stage">
 
-        <div class="welcome-background"></div>
+        <img
+            id="photo-one"
+            class="photo-layer active"
+            src="images/maya (1).jpg"
+            alt="Maya"
+        >
 
-        <div class="welcome-glow"></div>
+        <img
+            id="photo-two"
+            class="photo-layer"
+            alt=""
+        >
 
-        <div class="welcome-content">
-
-            <div class="royal-decoration">
-                ✦ ━━━━━ ❤️ ━━━━━ ✦
-
-
-
-            
-            <div class="welcome-rose">
-    <img
-        src="flowers/redrose (9).png"
-        alt="A beautiful red rose for Maya"
-        class="realistic-rose"
-    >
-</div>
+    </div>
 
 
+    <!-- =====================================
+         02. ROMANTIC COLOUR OVERLAY
+    ====================================== -->
+
+    <div id="romantic-overlay"></div>
 
 
+    <!-- =====================================
+         03. CELESTIAL ATMOSPHERE
+    ====================================== -->
 
-            <p class="welcome-subtitle">
-                A SPECIAL SURPRISE
-            </p>
+    <div id="glowing-particles"
+         aria-hidden="true"></div>
 
-            <h1 class="welcome-title">
-                For My Beautiful Maya
-            </h1>
+    <div id="floating-hearts"
+         aria-hidden="true"></div>
 
-            <p class="welcome-message">
+    <div id="falling-roses"
+         aria-hidden="true"></div>
 
-                Today is not just another day.
+    <canvas id="fireworks"
+            aria-hidden="true"></canvas>
 
-                It is a celebration of the day
-                someone incredibly special was born.
 
-                I have prepared something beautiful
-                just for you.
+    <!-- =====================================
+         04. TOP DECORATION
+    ====================================== -->
 
-            </p>
+    <header class="top-decoration">
 
-            <button id="startButton"
-                    class="romantic-button"
-                    type="button">
+        <span class="decorative-line"></span>
 
-                ❤️ Open Your Surprise
+        <p>A Special Day For You</p>
+
+        <span class="decorative-line"></span>
+
+    </header>
+
+
+    <!-- =====================================
+         05. MAIN BIRTHDAY EXPERIENCE
+    ====================================== -->
+
+    <main class="birthday-content">
+
+        <p class="intro-text">
+            Celebrating Someone Special
+        </p>
+
+        <h1 class="birthday-title">
+            Happy Birthday
+        </h1>
+
+        <h2 class="maya-title">
+            MAYA
+        </h2>
+
+        <div class="gold-divider"></div>
+
+        <p class="birthday-message">
+
+            Today is a celebration of you.
+            May your life be filled with joy,
+            beautiful memories and endless happiness.
+
+        </p>
+
+        <p class="dedication">
+
+            With love, Fortune ❤️
+
+        </p>
+
+
+        <!-- LOVE LETTER BUTTON -->
+
+        <div class="romantic-actions">
+
+            <button
+                id="openLetter"
+                class="romantic-button"
+                type="button">
+
+                💌 A Letter For You
 
             </button>
 
-            <div class="bottom-decoration">
-                ✦ ━━━━━━━━━ ✦
+            <button
+                id="birthdayFinale"
+                class="romantic-button"
+                type="button">
+
+                ✨ Birthday Finale
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         06. PHOTOGRAPH NAVIGATION
+    ====================================== -->
+
+    <button
+        id="previousPhoto"
+        class="photo-button previous"
+        type="button"
+        aria-label="Previous photograph">
+
+        &#10094;
+
+    </button>
+
+    <button
+        id="nextPhoto"
+        class="photo-button next"
+        type="button"
+        aria-label="Next photograph">
+
+        &#10095;
+
+    </button>
+
+
+    <!-- =====================================
+         07. MUSIC PLAYER
+    ====================================== -->
+
+    <div class="music-player">
+
+        <button
+            id="previousSong"
+            type="button"
+            aria-label="Previous song">
+
+            &#9198;
+
+        </button>
+
+        <button
+            id="playPause"
+            type="button"
+            aria-label="Play or pause music">
+
+            &#9654;
+
+        </button>
+
+        <button
+            id="nextSong"
+            type="button"
+            aria-label="Next song">
+
+            &#9197;
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         08. PHOTOGRAPH COUNTER
+    ====================================== -->
+
+    <div id="photo-counter">
+
+        1 / 1
+
+    </div>
+
+
+    <!-- =====================================
+         09. ROMANTIC LOVE LETTER
+    ====================================== -->
+
+    <section
+        id="love-letter"
+        class="letter-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-heading"
+        hidden>
+
+        <div class="letter-frame">
+
+            <button
+                id="closeLetter"
+                class="close-letter"
+                type="button"
+                aria-label="Close love letter">
+
+                &times;
+
+            </button>
+
+            <div class="letter-ornament">
+                ✦ ───── ♥ ───── ✦
+            </div>
+
+            <p class="letter-subtitle">
+                A Letter From Fortune
+            </p>
+
+            <h2 id="letter-heading">
+                My Dearest Maya,
+            </h2>
+
+            <div class="letter-body">
+
+                <p>
+                    If the heavens had entrusted the poets
+                    with the task of describing you, I wonder
+                    whether even their finest verses could
+                    have done you justice.
+                </p>
+
+                <p>
+                    If the ancient storytellers had known
+                    your smile, perhaps they would have
+                    written another constellation into
+                    the night sky.
+                </p>
+
+                <p>
+                    Today, the world celebrates the day
+                    you were born, but I celebrate something
+                    far more personal — the extraordinary
+                    fortune of having you in my life.
+                </p>
+
+                <p>
+                    You are the quiet poetry between the
+                    lines of my ordinary days, the warmth
+                    of a golden sunset after a long and
+                    weary journey, and the gentle melody
+                    that lingers long after the music
+                    has ceased.
+                </p>
+
+                <p>
+                    Were I a poet of ancient Greece,
+                    I would have gathered the stars of
+                    the heavens and arranged them into
+                    verses bearing your name. Were I a
+                    storyteller of forgotten kingdoms,
+                    I would have immortalised your beauty
+                    in a tale whispered through generations.
+                </p>
+
+                <p>
+                    But I am neither a mythical hero
+                    nor an ancient bard.
+                </p>
+
+                <p>
+                    I am simply a man who loves you.
+                </p>
+
+                <p>
+                    And perhaps that is a greater truth
+                    than any mythology could ever contain.
+                </p>
+
+                <p class="celestial-verse">
+                    Let the moon envy your radiance.<br>
+                    Let the roses surrender their beauty.<br>
+                    Let the stars bear witness to this moment.
+                </p>
+
+                <p>
+                    For today belongs to you.
+                </p>
+
+                <p>
+                    If I could give you a thousand sunsets,
+                    a thousand roses, and a thousand nights
+                    beneath a sky filled with stars, I would
+                    still consider them insufficient to
+                    express what you mean to me.
+                </p>
+
+                <p>
+                    For some feelings are too profound
+                    for language, too beautiful for poetry,
+                    and too precious to be measured by time.
+                </p>
+
+                <p class="birthday-wish">
+                    Happy Birthday, my beloved Maya.
+                </p>
+
+                <p>
+                    In every lifetime, in every story,
+                    and beneath every sky, I would still
+                    be grateful that our paths crossed.
+                </p>
+
+                <div class="letter-signature">
+
+                    <p>yours,</p>
+
+                    <strong>Fortune ❤️</strong>
+
+                </div>
+
+            </div>
+
+            <div class="letter-ornament">
+                ✦ ───── ♥ ───── ✦
             </div>
 
         </div>
@@ -86,413 +370,300 @@
 
 
     <!-- =====================================
-         MAIN BIRTHDAY EXPERIENCE
+         10. BACKGROUND MUSIC
     ====================================== -->
 
-    <main id="birthdayPage" class="hidden">
+    <audio id="backgroundMusic"
+           preload="none">
+    </audio>
 
 
-        <!-- =================================
-             FULL-SCREEN CINEMATIC GALLERY
-        ================================== -->
 
-        <div id="slideshow"
-             class="cinematic-gallery">
 
-            <!--
 
-            Photographs will be loaded
-            automatically using JavaScript.
+<!-- ==========================================
+     PHASE THREE — ROYAL ROMANTIC FRAME
+     Additional decorative layer
+========================================== -->
 
-            Folder:
-            images/
+<div id="royal-romantic-frame" aria-hidden="true">
 
-            Filename format:
-            maya (1).jpg
-            maya (2).jpg
-            maya (3).jpg
+    <!-- Top Left Ornament -->
+    <svg class="royal-corner corner-top-left"
+         viewBox="0 0 120 120">
 
-            -->
+        <path d="M5 115 V5 H115"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        </div>
+        <path d="M12 85 V12 H85"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"/>
 
+        <path d="M12 55
+                 C15 25 25 15 55 12
+                 C35 23 23 35 12 55Z"
+              fill="currentColor"/>
 
-        <!-- CINEMATIC LIGHTING -->
+        <path d="M18 38
+                 C35 45 45 35 38 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        <div class="overlay"></div>
+        <circle cx="16" cy="16" r="4"
+                fill="currentColor"/>
 
-        <div class="vignette"></div>
+    </svg>
 
-        <div class="golden-glow"></div>
 
+    <!-- Top Right Ornament -->
+    <svg class="royal-corner corner-top-right"
+         viewBox="0 0 120 120">
 
-        <!-- =================================
-             FLOATING ROMANTIC EFFECTS
-        ================================== -->
+        <path d="M5 115 V5 H115"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        <div id="particles"
-             aria-hidden="true">
+        <path d="M12 85 V12 H85"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"/>
 
-        </div>
+        <path d="M12 55
+                 C15 25 25 15 55 12
+                 C35 23 23 35 12 55Z"
+              fill="currentColor"/>
 
-        <div id="sparkles"
-             aria-hidden="true">
+        <path d="M18 38
+                 C35 45 45 35 38 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        </div>
+        <circle cx="16" cy="16" r="4"
+                fill="currentColor"/>
 
-        <div id="rose-petals"
-             aria-hidden="true">
+    </svg>
 
-        </div>
 
+    <!-- Bottom Left Ornament -->
+    <svg class="royal-corner corner-bottom-left"
+         viewBox="0 0 120 120">
 
-        <!-- =================================
-             FIREWORKS ANIMATION
-        ================================== -->
+        <path d="M5 115 V5 H115"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        <canvas id="fireworks"
-                aria-hidden="true">
+        <path d="M12 85 V12 H85"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"/>
 
-        </canvas>
+        <path d="M12 55
+                 C15 25 25 15 55 12
+                 C35 23 23 35 12 55Z"
+              fill="currentColor"/>
 
+        <path d="M18 38
+                 C35 45 45 35 38 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-        <!-- =================================
-             TOP DECORATIVE HEADER
-        ================================== -->
+        <circle cx="16" cy="16" r="4"
+                fill="currentColor"/>
 
-        <header class="birthday-header">
+    </svg>
 
-            <div class="header-left">
 
-                <span class="header-heart">
-                    ❤️
-                </span>
+    <!-- Bottom Right Ornament -->
+    <svg class="royal-corner corner-bottom-right"
+         viewBox="0 0 120 120">
 
-                <span class="header-name">
-                    Maya's Special Day
-                </span>
+        <path d="M5 115 V5 H115"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-            </div>
+        <path d="M12 85 V12 H85"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"/>
 
-            <div class="header-right">
+        <path d="M12 55
+                 C15 25 25 15 55 12
+                 C35 23 23 35 12 55Z"
+              fill="currentColor"/>
 
-                <button id="fullscreenButton"
-                        type="button"
-                        aria-label="Toggle fullscreen">
+        <path d="M18 38
+                 C35 45 45 35 38 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
 
-                    ⛶
+        <circle cx="16" cy="16" r="4"
+                fill="currentColor"/>
 
-                </button>
+    </svg>
 
-            </div>
+</div>
 
-        </header>
 
 
-        <!-- =================================
-             MAIN BIRTHDAY MESSAGE
-        ================================== -->
 
-        <section class="birthday-message">
 
-            <div class="message-decoration">
 
-                ✦ ━━━━━ ❤️ ━━━━━ ✦
 
-            </div>
 
-            <p class="small-title">
+<!-- =====================================
+     MAYA'S INTERACTIVE BIRTHDAY CAKE
+===================================== -->
 
-                CELEBRATING YOUR BEAUTIFUL LIFE
+<button id="mayaCakeOpen" type="button">
+    🎂 Make a Birthday Wish
+</button>
+<div id="mayaCakeExperience" hidden>
 
-            </p>
+    <div class="maya-cake-scene">
 
-            <h1 class="birthday-title">
-
-                Happy Birthday
-
-                <span class="birthday-name">
-                    Maya
-                </span>
-
-            </h1>
-
-            <p class="love-message">
-
-                Of all the beautiful things in this world,
-                your smile remains one of my favourites.
-
-                Today, I celebrate your life,
-                your beautiful heart, your kindness,
-                and every precious moment we share.
-
-                May this day remind you of how deeply
-                loved, treasured and appreciated you are.
-
-            </p>
-
-            <div class="message-heart">
-
-                ❤️
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================
-             PHOTO NAVIGATION
-        ================================== -->
-
-        <div class="gallery-controls">
-
-            <button id="previousPhoto"
-                    type="button"
-                    aria-label="Previous photograph">
-
-                ❮
-
-            </button>
-
-            <div class="photo-information">
-
-                <span class="photo-label">
-                    OUR MEMORIES
-                </span>
-
-                <span id="photoCounter">
-                    1 / 1
-                </span>
-
-            </div>
-
-            <button id="nextPhoto"
-                    type="button"
-                    aria-label="Next photograph">
-
-                ❯
-
-            </button>
-
-        </div>
-
-
-        <!-- =================================
-             SLIDESHOW PROGRESS
-        ================================== -->
-
-        <div class="slideshow-progress">
-
-            <div id="progressBar"></div>
-
-        </div>
-
-
-        <!-- =================================
-             ROMANTIC MUSIC PLAYER
-        ================================== -->
-
-        <section class="music-controls">
-
-            <div class="music-icon">
-
-                🎵
-
-            </div>
-
-            <div class="music-information">
-
-                <span class="music-label">
-
-                    ROMANTIC SOUNDTRACK
-
-                </span>
-
-                <span id="songName">
-
-                    Birthday Music
-
-                </span>
-
-            </div>
-
-            <div class="music-buttons">
-
-                <button id="previousSong"
-                        type="button"
-                        aria-label="Previous song">
-
-                    ⏮
-
-                </button>
-
-                <button id="musicButton"
-                        type="button"
-                        aria-label="Play or pause music">
-
-                    ▶
-
-                </button>
-
-                <button id="nextSong"
-                        type="button"
-                        aria-label="Next song">
-
-                    ⏭
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================
-             OPEN LOVE LETTER BUTTON
-        ================================== -->
-
-        <button id="letterButton"
-                class="letter-button"
-                type="button">
-
-            💌 A Letter For You
-
+        <button id="mayaCakeClose" type="button"
+                aria-label="Close birthday cake">
+            ✕
         </button>
 
+        <h2>Make a Wish, Maya</h2>
 
-        <!-- =================================
-             ROMANTIC BIRTHDAY LETTER
-        ================================== -->
+        <p id="mayaCakeMessage">
+            Tap each candle to blow it out.
+        </p>
 
-        <section id="loveLetter"
-                 class="letter-overlay hidden">
+        <div class="maya-cake-art">
 
-            <div class="letter-paper">
+            <div class="maya-candles">
 
-                <button id="closeLetter"
-                        class="close-letter"
-                        type="button"
-                        aria-label="Close love letter">
-
-                    ✕
-
+                <button class="maya-candle"
+                        aria-label="Blow out candle 1">
+                    <span class="maya-flame"></span>
                 </button>
 
-                <div class="letter-rose">
+                <button class="maya-candle"
+                        aria-label="Blow out candle 2">
+                    <span class="maya-flame"></span>
+                </button>
 
-                    🌹
+                <button class="maya-candle"
+                        aria-label="Blow out candle 3">
+                    <span class="maya-flame"></span>
+                </button>
 
-                </div>
+                <button class="maya-candle"
+                        aria-label="Blow out candle 4">
+                    <span class="maya-flame"></span>
+                </button>
 
-                <p class="letter-subtitle">
-
-                    FROM MY HEART
-
-                </p>
-
-                <h2 class="letter-title">
-
-                    My Beautiful Maya,
-
-                </h2>
-
-                <div class="letter-body">
-
-                    <p>
-
-                        On this beautiful day,
-                        I want you to know how special
-                        you are to me.
-
-                    </p>
-
-                    <p>
-
-                        Your smile has a way of making
-                        ordinary moments feel extraordinary.
-
-                        Your presence brings warmth,
-                        happiness and a beautiful
-                        kind of peace into my life.
-
-                    </p>
-
-                    <p>
-
-                        Today, I celebrate not only
-                        your birthday, but also the
-                        wonderful person you are.
-
-                    </p>
-
-                    <p>
-
-                        May God bless your life,
-                        protect your heart, guide
-                        your steps and grant you
-                        many more beautiful years.
-
-                    </p>
-
-                    <p>
-
-                        May your days be filled
-                        with joy, peace, love
-                        and countless reasons
-                        to smile.
-
-                    </p>
-
-                    <p>
-
-                        Happy birthday, my love.
-
-                        You deserve a day as
-                        beautiful and extraordinary
-                        as you are.
-
-                    </p>
-
-                </div>
-
-                <div class="letter-signature">
-
-                    With all my love ❤️
-
-                </div>
-
-                <div class="letter-decoration">
-
-                    ✦ ━━━━━ 🌹 ━━━━━ ✦
-
-                </div>
+                <button class="maya-candle"
+                        aria-label="Blow out candle 5">
+                    <span class="maya-flame"></span>
+                </button>
 
             </div>
 
-        </section>
+            <div class="maya-cake-tier maya-tier-one">
+                MAYA
+            </div>
+
+            <div class="maya-cake-tier maya-tier-two">
+                ♥
+            </div>
+
+            <div class="maya-cake-tier maya-tier-three">
+                HAPPY BIRTHDAY
+            </div>
+
+            <div class="maya-cake-plate"></div>
+
+        </div>
+
+        <button id="mayaCakeReplay" type="button" hidden>
+            ↻ Celebrate Again
+        </button>
+
+    </div>
+
+</div>
 
 
-        <!-- =================================
-             BACKGROUND AUDIO
-        ================================== -->
-
-        <audio id="backgroundMusic"
-               preload="auto">
-
-            Your browser does not support audio.
-
-        </audio>
 
 
-    </main>
 
 
-    <!-- =====================================
-         JAVASCRIPT FILE
-    ====================================== -->
+<!-- =====================================
+     MAYA'S INTERACTIVE HEART OF GOLD
+===================================== -->
 
-    <script src="script.js"></script>
+<div id="mayaGoldenHeartArea">
+
+    <button
+        id="mayaGoldenHeart"
+        type="button"
+        aria-label="Touch the golden heart">
+
+        <span class="golden-heart-halo"></span>
+
+        <span class="golden-heart-symbol">
+            ♥
+        </span>
+
+    </button>
+
+    <div id="mayaHeartMessage"
+         aria-live="polite">
+
+        For You, Maya
+
+    </div>
+
+</div>
+
+<div id="mayaHeartEffects"
+     aria-hidden="true">
+</div>
+
+
+
+
+
+
+
+
+
+<!-- MAYA'S ENCHANTED BUTTERFLY -->
+
+<button id="mayaButterfly" type="button"
+        aria-label="Release enchanted butterflies">
+    🦋
+</button>
+
+<div id="mayaButterflyEffects" aria-hidden="true"></div>
+
+
+
+
+
+
+<script src="script.js"></script>
+
 
 </body>
-
 </html>
+
+
+
+
+
+

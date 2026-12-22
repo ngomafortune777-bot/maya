@@ -1,6 +1,7 @@
+
 /* ==========================================
    MAYA'S CINEMATIC BIRTHDAY EXPERIENCE
-   Romantic Interactive Engine
+   Created with love by Fortune
 ========================================== */
 
 "use strict";
@@ -13,129 +14,140 @@
 const CONFIG = {
 
     imageFolder: "images",
-
     musicFolder: "birthdaysong",
+    flowerFolder: "flowers",
 
     slideDuration: 4000,
-
     transitionDuration: 1200,
 
     maximumImages: 500,
-
     maximumSongs: 100,
+    maximumFlowers: 9,
 
     musicVolume: 0.7,
 
-    particleInterval: 650,
-
-    petalInterval: 450,
-
-    fireworkInterval: 4000
+    heartInterval: 850,
+    roseInterval: 1100,
+    particleInterval: 400,
+    fireworkInterval: 4500
 
 };
 
 
 /* ==========================================
-   02. HTML ELEMENTS
+   02. CONNECT HTML ELEMENTS
 ========================================== */
 
-const welcome =
-    document.getElementById("welcome");
+const photoOne =
+    document.getElementById("photo-one");
 
-const birthdayPage =
-    document.getElementById("birthdayPage");
-
-const startButton =
-    document.getElementById("startButton");
-
-const slideshow =
-    document.getElementById("slideshow");
-
-const photoCounter =
-    document.getElementById("photoCounter");
-
-const progressBar =
-    document.getElementById("progressBar");
+const photoTwo =
+    document.getElementById("photo-two");
 
 const music =
     document.getElementById("backgroundMusic");
 
-const musicButton =
-    document.getElementById("musicButton");
+const previousPhotoButton =
+    document.getElementById("previousPhoto");
 
-const songName =
-    document.getElementById("songName");
+const nextPhotoButton =
+    document.getElementById("nextPhoto");
 
-const particles =
-    document.getElementById("particles");
+const previousSongButton =
+    document.getElementById("previousSong");
 
-const sparkles =
-    document.getElementById("sparkles");
+const nextSongButton =
+    document.getElementById("nextSong");
 
-const rosePetals =
-    document.getElementById("rose-petals");
+const playPauseButton =
+    document.getElementById("playPause");
 
-const loveLetter =
-    document.getElementById("loveLetter");
+const photoCounter =
+    document.getElementById("photo-counter");
 
-const letterButton =
-    document.getElementById("letterButton");
+const heartsContainer =
+    document.getElementById("floating-hearts");
 
-const closeLetter =
+const rosesContainer =
+    document.getElementById("falling-roses");
+
+const particlesContainer =
+    document.getElementById("glowing-particles");
+
+const fireworksCanvas =
+    document.getElementById("fireworks");
+
+const openLetterButton =
+    document.getElementById("openLetter");
+
+const closeLetterButton =
     document.getElementById("closeLetter");
 
-const fullscreenButton =
-    document.getElementById("fullscreenButton");
+const loveLetter =
+    document.getElementById("love-letter");
+
+const finaleButton =
+    document.getElementById("birthdayFinale");
+
+const ctx = fireworksCanvas
+    ? fireworksCanvas.getContext("2d")
+    : null;
 
 
 /* ==========================================
-   03. GLOBAL VARIABLES
+   03. WEBSITE VARIABLES
 ========================================== */
 
-let photos = [];
-
+let images = [];
 let songs = [];
+let flowers = [];
 
-let currentPhoto = 0;
-
+let currentImage = 0;
 let currentSong = 0;
+
+let activePhoto = photoOne;
+let inactivePhoto = photoTwo;
 
 let slideshowTimer = null;
 
-let particleTimer = null;
-
-let petalTimer = null;
-
-let fireworkTimer = null;
-
-let sparkleTimer = null;
-
-let experienceStarted = false;
-
+let transitioning = false;
 let letterIsOpen = false;
+
+let fireworkParticles = [];
+
+let fireworkAnimation = null;
+
+let finaleActive = false;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
 
 /* ==========================================
-   04. CHECK WHETHER AN IMAGE EXISTS
+   04. RANDOM NUMBER GENERATOR
 ========================================== */
 
-function checkImage(path) {
+function random(min, max) {
 
-    return new Promise(resolve => {
+    return min + Math.random() * (max - min);
+
+}
+
+
+/* ==========================================
+   05. CHECK IMAGE AVAILABILITY
+========================================== */
+
+function imageExists(path) {
+
+    return new Promise((resolve) => {
 
         const image = new Image();
 
-        image.onload = () => {
+        image.onload = () => resolve(true);
 
-            resolve(true);
-
-        };
-
-        image.onerror = () => {
-
-            resolve(false);
-
-        };
+        image.onerror = () => resolve(false);
 
         image.src = path;
 
@@ -145,18 +157,39 @@ function checkImage(path) {
 
 
 /* ==========================================
-   05. AUTOMATIC PHOTOGRAPH DISCOVERY
-
-   Expected filenames:
-
-   images/maya (1).jpg
-   images/maya (2).jpg
-   images/maya (3).jpg
+   06. CHECK MUSIC AVAILABILITY
 ========================================== */
 
-async function loadPhotos() {
+async function songExists(path) {
 
-    photos = [];
+    try {
+
+        const response = await fetch(path, {
+            method: "HEAD"
+        });
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        return response.ok &&
+            !contentType.includes("text/html");
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
+
+
+/* ==========================================
+   07. LOAD MAYA'S PHOTOGRAPHS
+========================================== */
+
+async function loadImages() {
+
+    images = [];
 
     for (
         let i = 1;
@@ -167,112 +200,54 @@ async function loadPhotos() {
         const path =
             `${CONFIG.imageFolder}/maya (${i}).jpg`;
 
-        const exists = await checkImage(path);
+        const exists = await imageExists(path);
 
         if (!exists) {
-
             break;
-
         }
 
-        photos.push(path);
+        images.push(path);
 
     }
 
-    createSlides();
+    if (images.length > 0) {
 
-}
+        photoOne.src = images[0];
 
+        photoOne.classList.add("active");
 
-/* ==========================================
-   06. CREATE CINEMATIC SLIDES
-========================================== */
+        photoTwo.classList.remove("active");
 
-function createSlides() {
+        currentImage = 0;
 
-    slideshow.innerHTML = "";
+        activePhoto = photoOne;
 
-    photos.forEach((path, index) => {
+        inactivePhoto = photoTwo;
 
-        const image =
-            document.createElement("img");
+        updatePhotoCounter();
 
-        image.src = path;
+    } else {
 
-        image.alt =
-            `Beautiful memory of Maya ${index + 1}`;
-
-        image.className = "slide";
-
-        image.draggable = false;
-
-        if (index === 0) {
-
-            image.classList.add("active");
-
+        if (photoCounter) {
+            photoCounter.textContent = "0 / 0";
         }
 
-        slideshow.appendChild(image);
+        console.warn("No photographs found.");
 
-    });
-
-    updatePhotoCounter();
+    }
 
 }
 
 
 /* ==========================================
-   07. CINEMATIC PHOTO NAVIGATION
-========================================== */
-
-function showPhoto(index) {
-
-    if (photos.length === 0) {
-
-        return;
-
-    }
-
-    const slides =
-        slideshow.querySelectorAll(".slide");
-
-    const oldPhoto = currentPhoto;
-
-    currentPhoto =
-        (index + photos.length) % photos.length;
-
-    if (oldPhoto === currentPhoto) {
-
-        return;
-
-    }
-
-    slides.forEach(slide => {
-
-        slide.classList.remove("active");
-
-        slide.classList.remove("previous");
-
-    });
-
-    slides[oldPhoto].classList.add("previous");
-
-    slides[currentPhoto].classList.add("active");
-
-    updatePhotoCounter();
-
-    resetProgressBar();
-
-}
-
-
-/* ==========================================
-   08. UPDATE PHOTO COUNTER
+   08. PHOTO COUNTER
 ========================================== */
 
 function updatePhotoCounter() {
 
-    if (photos.length === 0) {
+    if (!photoCounter) return;
+
+    if (images.length === 0) {
 
         photoCounter.textContent = "0 / 0";
 
@@ -281,121 +256,144 @@ function updatePhotoCounter() {
     }
 
     photoCounter.textContent =
-        `${currentPhoto + 1} / ${photos.length}`;
+        `${currentImage + 1} / ${images.length}`;
 
 }
 
 
 /* ==========================================
-   09. NEXT PHOTOGRAPH
+   09. CINEMATIC PHOTOGRAPH TRANSITIONS
 ========================================== */
 
-function nextPhoto() {
+async function showPhoto(index) {
 
-    showPhoto(currentPhoto + 1);
+    if (
+        images.length < 2 ||
+        transitioning ||
+        letterIsOpen
+    ) {
+        return;
+    }
 
-}
+    const nextIndex =
+        (index + images.length) % images.length;
 
+    if (nextIndex === currentImage) {
+        return;
+    }
 
-/* ==========================================
-   10. PREVIOUS PHOTOGRAPH
-========================================== */
+    transitioning = true;
 
-function previousPhoto() {
+    inactivePhoto.src = images[nextIndex];
 
-    showPhoto(currentPhoto - 1);
+    inactivePhoto.alt = "Maya";
 
-}
+    try {
 
+        await inactivePhoto.decode();
 
-/* ==========================================
-   11. AUTOMATIC SLIDESHOW
-========================================== */
+    } catch (error) {
 
-function startSlideshow() {
+        transitioning = false;
 
-    clearInterval(slideshowTimer);
-
-    if (photos.length <= 1) {
+        console.error("Photo could not load.");
 
         return;
 
     }
 
-    resetProgressBar();
+    inactivePhoto.classList.add("active");
+
+    activePhoto.classList.remove("active");
+
+    const previousLayer = activePhoto;
+
+    activePhoto = inactivePhoto;
+
+    inactivePhoto = previousLayer;
+
+    currentImage = nextIndex;
+
+    updatePhotoCounter();
+
+    setTimeout(() => {
+
+        transitioning = false;
+
+    }, CONFIG.transitionDuration);
+
+}
+
+
+/* ==========================================
+   10. AUTOMATIC SLIDESHOW
+========================================== */
+
+function stopSlideshow() {
+
+    if (slideshowTimer !== null) {
+
+        clearInterval(slideshowTimer);
+
+        slideshowTimer = null;
+
+    }
+
+}
+
+
+function startSlideshow() {
+
+    stopSlideshow();
+
+    if (
+        images.length < 2 ||
+        letterIsOpen
+    ) {
+        return;
+    }
 
     slideshowTimer = setInterval(() => {
 
-        if (!letterIsOpen) {
-
-            nextPhoto();
-
-        }
+        showPhoto(currentImage + 1);
 
     }, CONFIG.slideDuration);
 
 }
 
 
-function stopSlideshow() {
-
-    clearInterval(slideshowTimer);
-
-}
-
-
 /* ==========================================
-   12. SLIDESHOW PROGRESS BAR
+   11. MANUAL PHOTOGRAPH CONTROLS
 ========================================== */
 
-function resetProgressBar() {
+if (nextPhotoButton) {
 
-    progressBar.style.transition = "none";
+    nextPhotoButton.addEventListener("click", () => {
 
-    progressBar.style.width = "0%";
-
-    void progressBar.offsetWidth;
-
-    progressBar.style.transition =
-        `width ${CONFIG.slideDuration}ms linear`;
-
-    progressBar.style.width = "100%";
-
-}
-
-
-/* ==========================================
-   13. MANUAL PHOTO BUTTONS
-========================================== */
-
-document.getElementById("nextPhoto")
-    .addEventListener("click", () => {
-
-        nextPhoto();
+        showPhoto(currentImage + 1);
 
         startSlideshow();
 
     });
 
+}
 
-document.getElementById("previousPhoto")
-    .addEventListener("click", () => {
 
-        previousPhoto();
+if (previousPhotoButton) {
+
+    previousPhotoButton.addEventListener("click", () => {
+
+        showPhoto(currentImage - 1);
 
         startSlideshow();
 
     });
 
+}
+
 
 /* ==========================================
-   14. AUTOMATIC MUSIC DISCOVERY
-
-   Expected filenames:
-
-   birthdaysong/birthday (1).mp3
-   birthdaysong/birthday (2).mp3
-   birthdaysong/birthday (3).mp3
+   12. LOAD ROMANTIC SONGS
 ========================================== */
 
 async function loadSongs() {
@@ -411,42 +409,27 @@ async function loadSongs() {
         const path =
             `${CONFIG.musicFolder}/birthday (${i}).mp3`;
 
-        try {
+        const exists = await songExists(path);
 
-            const response = await fetch(path, {
-
-                method: "HEAD"
-
-            });
-
-            if (!response.ok) {
-
-                break;
-
-            }
-
-            songs.push(path);
-
-        } catch (error) {
-
-            console.error(
-                "Music loading error:",
-                error
-            );
-
+        if (!exists) {
             break;
-
         }
+
+        songs.push(path);
 
     }
 
     if (songs.length > 0) {
 
-        songName.textContent = "Love Song 1";
+        currentSong = 0;
+
+        music.src = songs[0];
+
+        music.volume = CONFIG.musicVolume;
 
     } else {
 
-        songName.textContent = "No songs found";
+        console.warn("No birthday songs found.");
 
     }
 
@@ -454,17 +437,13 @@ async function loadSongs() {
 
 
 /* ==========================================
-   15. PLAY ROMANTIC MUSIC
+   13. PLAY ROMANTIC MUSIC
 ========================================== */
 
-function playSong(index) {
+async function playSong(index) {
 
     if (songs.length === 0) {
-
-        songName.textContent = "No songs found";
-
         return;
-
     }
 
     currentSong =
@@ -474,104 +453,23 @@ function playSong(index) {
 
     music.volume = CONFIG.musicVolume;
 
-    songName.textContent =
-        `Love Song ${currentSong + 1}`;
+    try {
 
-    music.play()
+        await music.play();
 
-        .then(() => {
+    } catch (error) {
 
-            musicButton.textContent = "⏸";
+        console.warn(
+            "Press the play button to start the music."
+        );
 
-        })
-
-        .catch(error => {
-
-            musicButton.textContent = "▶";
-
-            console.error(
-                "Music playback error:",
-                error
-            );
-
-        });
+    }
 
 }
 
 
 /* ==========================================
-   16. PLAY AND PAUSE BUTTON
-========================================== */
-
-musicButton.addEventListener("click", () => {
-
-    if (songs.length === 0) {
-
-        return;
-
-    }
-
-    if (music.paused) {
-
-        if (!music.getAttribute("src")) {
-
-            playSong(currentSong);
-
-        } else {
-
-            music.play()
-
-                .then(() => {
-
-                    musicButton.textContent = "⏸";
-
-                })
-
-                .catch(error => {
-
-                    console.error(error);
-
-                });
-
-        }
-
-    } else {
-
-        music.pause();
-
-        musicButton.textContent = "▶";
-
-    }
-
-});
-
-
-/* ==========================================
-   17. NEXT SONG
-========================================== */
-
-document.getElementById("nextSong")
-    .addEventListener("click", () => {
-
-        playSong(currentSong + 1);
-
-    });
-
-
-/* ==========================================
-   18. PREVIOUS SONG
-========================================== */
-
-document.getElementById("previousSong")
-    .addEventListener("click", () => {
-
-        playSong(currentSong - 1);
-
-    });
-
-
-/* ==========================================
-   19. CONTINUOUS MUSIC PLAYBACK
+   14. AUTOMATIC NEXT SONG
 ========================================== */
 
 music.addEventListener("ended", () => {
@@ -581,256 +479,330 @@ music.addEventListener("ended", () => {
 });
 
 
+/* ==========================================
+   15. PLAY AND PAUSE
+========================================== */
+
+if (playPauseButton) {
+
+    playPauseButton.addEventListener("click", async () => {
+
+        if (songs.length === 0) {
+            return;
+        }
+
+        if (music.paused) {
+
+            try {
+
+                await music.play();
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to play audio:",
+                    error
+                );
+
+            }
+
+        } else {
+
+            music.pause();
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+   16. MUSIC NAVIGATION
+========================================== */
+
+if (nextSongButton) {
+
+    nextSongButton.addEventListener("click", () => {
+
+        playSong(currentSong + 1);
+
+    });
+
+}
+
+
+if (previousSongButton) {
+
+    previousSongButton.addEventListener("click", () => {
+
+        playSong(currentSong - 1);
+
+    });
+
+}
+
+
 music.addEventListener("play", () => {
 
-    musicButton.textContent = "⏸";
+    if (playPauseButton) {
+
+        playPauseButton.textContent = "❚❚";
+
+        playPauseButton.setAttribute(
+            "aria-label",
+            "Pause music"
+        );
+
+    }
 
 });
 
 
 music.addEventListener("pause", () => {
 
-    musicButton.textContent = "▶";
+    if (playPauseButton) {
+
+        playPauseButton.textContent = "▶";
+
+        playPauseButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
+    }
 
 });
 
 
 /* ==========================================
-   20. FLOATING ROMANTIC HEARTS
+   17. FLOATING ROMANTIC HEARTS
 ========================================== */
 
-const romanticSymbols = [
+function createHeart() {
 
-    "❤️",
+    if (
+        !heartsContainer ||
+        reducedMotion ||
+        document.hidden
+    ) {
+        return;
+    }
 
-    "💕",
+    const heart = document.createElement("span");
 
-    "💗",
+    heart.className = "floating-heart";
 
-    "🌹",
+    const heartSymbols = [
+        "♥",
+        "♡",
+        "❤️",
+        "💕",
+        "💗"
+    ];
 
-    "💖",
-
-    "✨"
-
-];
-
-
-function createParticle() {
-
-    const particle =
-        document.createElement("span");
-
-    particle.className = "particle";
-
-    particle.textContent =
-        romanticSymbols[
+    heart.textContent =
+        heartSymbols[
             Math.floor(
-                Math.random() * romanticSymbols.length
+                Math.random() * heartSymbols.length
             )
         ];
 
-    particle.style.left =
-        Math.random() * 100 + "%";
+    heart.style.left = random(0, 100) + "%";
 
-    particle.style.fontSize =
-        18 + Math.random() * 25 + "px";
+    heart.style.fontSize = random(14, 36) + "px";
 
-    const duration =
-        6 + Math.random() * 5;
+    heart.style.opacity = random(0.4, 0.9);
 
-    particle.style.animationDuration =
-        duration + "s";
+    heart.setAttribute("aria-hidden", "true");
 
-    particles.appendChild(particle);
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 8500);
+
+}
+
+
+/* ==========================================
+   18. LOAD ROMANTIC ROSES
+========================================== */
+
+async function loadFlowers() {
+
+    flowers = [];
+
+    for (
+        let i = 1;
+        i <= CONFIG.maximumFlowers;
+        i++
+    ) {
+
+        const path =
+            `${CONFIG.flowerFolder}/redrose (${i}).png`;
+
+        const exists = await imageExists(path);
+
+        if (exists) {
+
+            flowers.push(path);
+
+        }
+
+    }
+
+}
+
+
+/* ==========================================
+   19. FALLING ROSE ANIMATION
+========================================== */
+
+function createRose() {
+
+    if (
+        flowers.length === 0 ||
+        !rosesContainer ||
+        reducedMotion ||
+        document.hidden
+    ) {
+        return;
+    }
+
+    const rose = document.createElement("img");
+
+    rose.className = "falling-rose";
+
+    const randomIndex =
+        Math.floor(Math.random() * flowers.length);
+
+    rose.src = flowers[randomIndex];
+
+    rose.alt = "";
+
+    rose.style.left = random(0, 100) + "%";
+
+    rose.style.width = random(20, 50) + "px";
+
+    rosesContainer.appendChild(rose);
+
+    setTimeout(() => {
+
+        rose.remove();
+
+    }, 9500);
+
+}
+
+
+/* ==========================================
+   20. GOLDEN GLOWING PARTICLES
+========================================== */
+
+function createGlowParticle() {
+
+    if (
+        !particlesContainer ||
+        reducedMotion ||
+        document.hidden
+    ) {
+        return;
+    }
+
+    const particle = document.createElement("span");
+
+    particle.className = "glow-particle";
+
+    particle.style.left = random(0, 100) + "%";
+
+    particle.style.top = random(0, 100) + "%";
+
+    const size = random(2, 7);
+
+    particle.style.width = size + "px";
+
+    particle.style.height = size + "px";
+
+    particlesContainer.appendChild(particle);
 
     setTimeout(() => {
 
         particle.remove();
 
-    }, duration * 1000);
-
-}
-
-
-
-
-
-/* ==========================================
-   21. FALLING ROSE PETALS
-========================================== */
-
-
-
-
-
-/* ==========================================
-   REALISTIC ROSE ANIMATION
-========================================== */
-
-function createRosePetal() {
-
-    const petal = document.createElement("div");
-
-    petal.className = "petal";
-
-    const randomNumber =
-        Math.floor(Math.random() * 9) + 1;
-
-    const imagePath =
-        `flowers/redrose (${randomNumber}).png`;
-
-    petal.style.backgroundImage =
-        `url("${imagePath}")`;
-
-    petal.style.left =
-        Math.random() * 100 + "%";
-
-    const size = 35 + Math.random() * 55;
-
-    petal.style.width = size + "px";
-
-    petal.style.height = size + "px";
-
-    const duration = 7 + Math.random() * 7;
-
-    petal.style.animationDuration =
-        duration + "s";
-
-    rosePetals.appendChild(petal);
-
-    setTimeout(() => {
-        petal.remove();
-    }, duration * 1000);
-}
-
-
-
-
-/* ==========================================
-   22. GOLDEN SPARKLING LIGHTS
-========================================== */
-
-function createSparkle() {
-
-    const sparkle =
-        document.createElement("span");
-
-    sparkle.className = "sparkle";
-
-    sparkle.style.left =
-        Math.random() * 100 + "%";
-
-    sparkle.style.top =
-        Math.random() * 100 + "%";
-
-    sparkle.style.animationDelay =
-        Math.random() * 2 + "s";
-
-    sparkles.appendChild(sparkle);
-
-    setTimeout(() => {
-
-        sparkle.remove();
-
-    }, 5000);
+    }, 6500);
 
 }
 
 
 /* ==========================================
-   23. FIREWORKS ENGINE
+   21. FIREWORKS CANVAS
 ========================================== */
 
-const canvas =
-    document.getElementById("fireworks");
+function resizeFireworks() {
 
-const ctx =
-    canvas.getContext("2d");
+    if (!fireworksCanvas) {
+        return;
+    }
 
-let sparks = [];
+    fireworksCanvas.width = window.innerWidth;
 
-let fireworksRunning = false;
-
-let animationFrameId = null;
-
-
-/* ==========================================
-   24. RESIZE FIREWORKS CANVAS
-========================================== */
-
-function resizeCanvas() {
-
-    canvas.width = window.innerWidth;
-
-    canvas.height = window.innerHeight;
+    fireworksCanvas.height = window.innerHeight;
 
 }
 
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener(
+    "resize",
+    resizeFireworks
+);
 
-resizeCanvas();
-
-
-/* ==========================================
-   25. FIREWORKS COLOURS
-========================================== */
-
-const fireworkColours = [
-
-    "#ff1744",
-
-    "#ff4081",
-
-    "#ff80ab",
-
-    "#ffd700",
-
-    "#fff0c2",
-
-    "#ffffff",
-
-    "#e91e63",
-
-    "#ffab91"
-
-];
+resizeFireworks();
 
 
 /* ==========================================
-   26. LAUNCH FIREWORK
+   22. CREATE FIREWORKS
 ========================================== */
 
-function launchFirework() {
+function createFirework() {
 
-    const x =
-        canvas.width * (0.15 + Math.random() * 0.7);
+    if (
+        reducedMotion ||
+        !ctx ||
+        document.hidden
+    ) {
+        return;
+    }
 
-    const y =
-        canvas.height * (0.1 + Math.random() * 0.35);
+    const x = window.innerWidth * random(0.15, 0.85);
 
-    const colour =
-        fireworkColours[
-            Math.floor(
-                Math.random() * fireworkColours.length
-            )
+    const y = window.innerHeight * random(0.1, 0.4);
+
+    const colors = [
+        "#ff6b9d",
+        "#ffb6d1",
+        "#f4cf91",
+        "#ffffff",
+        "#ff406e"
+    ];
+
+    const color =
+        colors[
+            Math.floor(Math.random() * colors.length)
         ];
 
-    const totalSparks = 90;
-
-    for (let i = 0; i < totalSparks; i++) {
+    for (let i = 0; i < 65; i++) {
 
         const angle =
-            Math.random() * Math.PI * 2;
+            (Math.PI * 2 * i) / 65;
 
-        const speed =
-            1.5 + Math.random() * 5;
+        const speed = random(1.5, 4.5);
 
-        sparks.push({
+        fireworkParticles.push({
 
             x: x,
-
             y: y,
 
             vx: Math.cos(angle) * speed,
@@ -839,13 +811,17 @@ function launchFirework() {
 
             life: 1,
 
-            size: 1.5 + Math.random() * 2.5,
+            size: random(1.5, 3.5),
 
-            colour: colour,
-
-            gravity: 0.035
+            color: color
 
         });
+
+    }
+
+    if (fireworkAnimation === null) {
+
+        animateFireworks();
 
     }
 
@@ -853,239 +829,190 @@ function launchFirework() {
 
 
 /* ==========================================
-   27. ANIMATE FIREWORKS
+   23. ANIMATE FIREWORKS
 ========================================== */
 
 function animateFireworks() {
 
-    if (!fireworksRunning) {
-
+    if (!ctx || !fireworksCanvas) {
         return;
-
     }
 
     ctx.clearRect(
-
         0,
-
         0,
-
-        canvas.width,
-
-        canvas.height
-
+        fireworksCanvas.width,
+        fireworksCanvas.height
     );
 
-    sparks.forEach(spark => {
+    fireworkParticles.forEach((particle) => {
 
-        spark.x += spark.vx;
+        particle.x += particle.vx;
 
-        spark.y += spark.vy;
+        particle.y += particle.vy;
 
-        spark.vy += spark.gravity;
+        particle.vy += 0.025;
 
-        spark.vx *= 0.99;
+        particle.vx *= 0.99;
 
-        spark.vy *= 0.99;
-
-        spark.life -= 0.012;
+        particle.life -= 0.012;
 
         ctx.globalAlpha =
-            Math.max(0, spark.life);
+            Math.max(0, particle.life);
 
-        ctx.fillStyle = spark.colour;
-
-        ctx.shadowBlur = 12;
-
-        ctx.shadowColor = spark.colour;
+        ctx.fillStyle = particle.color;
 
         ctx.beginPath();
 
         ctx.arc(
-
-            spark.x,
-
-            spark.y,
-
-            spark.size,
-
+            particle.x,
+            particle.y,
+            particle.size,
             0,
-
             Math.PI * 2
-
         );
 
         ctx.fill();
 
     });
 
+    fireworkParticles =
+        fireworkParticles.filter(
+            (particle) => particle.life > 0
+        );
+
     ctx.globalAlpha = 1;
 
-    ctx.shadowBlur = 0;
+    if (fireworkParticles.length > 0) {
 
-    sparks = sparks.filter(spark => {
+        fireworkAnimation =
+            requestAnimationFrame(animateFireworks);
 
-        return spark.life > 0;
+    } else {
 
-    });
+        fireworkAnimation = null;
 
-    animationFrameId =
-        requestAnimationFrame(animateFireworks);
-
-}
-
-
-/* ==========================================
-   28. START ROMANTIC EFFECTS
-========================================== */
-
-function startRomanticEffects() {
-
-    fireworksRunning = true;
-
-    createParticle();
-
-    createRosePetal();
-
-    createSparkle();
-
-    launchFirework();
-
-    animateFireworks();
-
-    particleTimer = setInterval(
-
-        createParticle,
-
-        CONFIG.particleInterval
-
-    );
-
-    petalTimer = setInterval(
-
-        createRosePetal,
-
-        CONFIG.petalInterval
-
-    );
-
-    sparkleTimer = setInterval(
-
-        createSparkle,
-
-        300
-
-    );
-
-    fireworkTimer = setInterval(() => {
-
-        launchFirework();
-
-        setTimeout(() => {
-
-            if (experienceStarted) {
-
-                launchFirework();
-
-            }
-
-        }, 500);
-
-    }, CONFIG.fireworkInterval);
+    }
 
 }
 
 
 /* ==========================================
-   29. OPEN ROMANTIC LETTER
+   24. OPEN THE POETIC LOVE LETTER
 ========================================== */
 
 function openLoveLetter() {
 
-    letterIsOpen = true;
+    if (!loveLetter) {
+        return;
+    }
 
-    loveLetter.classList.remove("hidden");
+    letterIsOpen = true;
 
     stopSlideshow();
 
-    progressBar.style.transition = "none";
+    loveLetter.hidden = false;
 
-    closeLetter.focus();
+    loveLetter.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.style.overflow = "hidden";
+
+    if (closeLetterButton) {
+
+        closeLetterButton.focus();
+
+    }
 
 }
 
 
 /* ==========================================
-   30. CLOSE ROMANTIC LETTER
+   25. CLOSE THE LOVE LETTER
 ========================================== */
 
 function closeLoveLetter() {
 
+    if (!loveLetter) {
+        return;
+    }
+
     letterIsOpen = false;
 
-    loveLetter.classList.add("hidden");
+    loveLetter.hidden = true;
+
+    loveLetter.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.style.overflow = "";
 
     startSlideshow();
 
-    letterButton.focus();
+    if (openLetterButton) {
+
+        openLetterButton.focus();
+
+    }
 
 }
 
 
-letterButton.addEventListener(
+/* ==========================================
+   26. CONNECT LOVE LETTER BUTTONS
+========================================== */
 
-    "click",
+if (openLetterButton) {
 
-    openLoveLetter
+    openLetterButton.addEventListener(
+        "click",
+        openLoveLetter
+    );
 
-);
+}
 
 
-closeLetter.addEventListener(
+if (closeLetterButton) {
 
-    "click",
+    closeLetterButton.addEventListener(
+        "click",
+        closeLoveLetter
+    );
 
-    closeLoveLetter
+}
 
-);
+
+if (loveLetter) {
+
+    loveLetter.addEventListener("click", (event) => {
+
+        if (event.target === loveLetter) {
+
+            closeLoveLetter();
+
+        }
+
+    });
+
+}
 
 
 /* ==========================================
-   31. CLOSE LETTER BY CLICKING OUTSIDE
+   27. KEYBOARD NAVIGATION
 ========================================== */
 
-loveLetter.addEventListener("click", event => {
-
-    if (event.target === loveLetter) {
-
-        closeLoveLetter();
-
-    }
-
-});
-
-
-/* ==========================================
-   32. KEYBOARD CONTROLS
-========================================== */
-
-document.addEventListener("keydown", event => {
-
-    if (!experienceStarted) {
-
-        return;
-
-    }
-
-    if (event.key === "Escape" && letterIsOpen) {
-
-        closeLoveLetter();
-
-        return;
-
-    }
+document.addEventListener("keydown", (event) => {
 
     if (letterIsOpen) {
+
+        if (event.key === "Escape") {
+
+            closeLoveLetter();
+
+        }
 
         return;
 
@@ -1093,7 +1020,7 @@ document.addEventListener("keydown", event => {
 
     if (event.key === "ArrowRight") {
 
-        nextPhoto();
+        showPhoto(currentImage + 1);
 
         startSlideshow();
 
@@ -1101,7 +1028,7 @@ document.addEventListener("keydown", event => {
 
     if (event.key === "ArrowLeft") {
 
-        previousPhoto();
+        showPhoto(currentImage - 1);
 
         startSlideshow();
 
@@ -1111,192 +1038,670 @@ document.addEventListener("keydown", event => {
 
 
 /* ==========================================
-   33. FULLSCREEN MODE
+   28. GRAND BIRTHDAY FINALE
 ========================================== */
 
-fullscreenButton.addEventListener(
+function birthdayFinale() {
 
-    "click",
+    if (finaleActive) {
+        return;
+    }
 
-    async () => {
+    finaleActive = true;
 
-        try {
+    createFirework();
 
-            if (!document.fullscreenElement) {
+    if (!reducedMotion) {
 
-                await document.documentElement
-                    .requestFullscreen();
+        for (let i = 1; i <= 8; i++) {
 
-            } else {
+            setTimeout(() => {
 
-                await document.exitFullscreen();
+                createFirework();
 
-            }
+                createRose();
 
-        } catch (error) {
+                createHeart();
 
-            console.error(
-                "Fullscreen unavailable:",
-                error
-            );
+                createGlowParticle();
+
+            }, i * 450);
 
         }
 
     }
 
-);
+    setTimeout(() => {
 
+        finaleActive = false;
 
-/* ==========================================
-   34. MOBILE TOUCHSCREEN SWIPING
-========================================== */
+    }, 6000);
 
-let touchStartX = 0;
+}
 
-let touchEndX = 0;
 
+if (finaleButton) {
 
-birthdayPage.addEventListener(
-
-    "touchstart",
-
-    event => {
-
-        touchStartX =
-            event.changedTouches[0].screenX;
-
-    },
-
-    { passive: true }
-
-);
-
-
-birthdayPage.addEventListener(
-
-    "touchend",
-
-    event => {
-
-        if (letterIsOpen) {
-
-            return;
-
-        }
-
-        touchEndX =
-            event.changedTouches[0].screenX;
-
-        const difference =
-            touchStartX - touchEndX;
-
-        if (difference > 60) {
-
-            nextPhoto();
-
-            startSlideshow();
-
-        }
-
-        if (difference < -60) {
-
-            previousPhoto();
-
-            startSlideshow();
-
-        }
-
-    },
-
-    { passive: true }
-
-);
-
-
-/* ==========================================
-   35. OPEN THE BIRTHDAY SURPRISE
-========================================== */
-
-startButton.addEventListener(
-
-    "click",
-
-    () => {
-
-        if (experienceStarted) {
-
-            return;
-
-        }
-
-        experienceStarted = true;
-
-        welcome.classList.add("hidden");
-
-        birthdayPage.classList.remove("hidden");
-
-        if (songs.length > 0) {
-
-            playSong(0);
-
-        }
-
-        startSlideshow();
-
-        startRomanticEffects();
-
-        setTimeout(() => {
-
-            launchFirework();
-
-        }, 700);
-
-        setTimeout(() => {
-
-            launchFirework();
-
-        }, 1400);
-
-    }
-
-);
-
-
-/* ==========================================
-   36. INITIALISE THE WEBSITE
-========================================== */
-
-async function initializeWebsite() {
-
-    startButton.disabled = true;
-
-    startButton.textContent =
-        "Preparing Your Surprise...";
-
-    await loadPhotos();
-
-    await loadSongs();
-
-    startButton.disabled = false;
-
-    startButton.textContent =
-        "❤️ Open Your Surprise";
-
-    console.log(
-        "Photographs loaded:",
-        photos.length
-    );
-
-    console.log(
-        "Songs loaded:",
-        songs.length
+    finaleButton.addEventListener(
+        "click",
+        birthdayFinale
     );
 
 }
 
 
 /* ==========================================
-   37. START THE PROGRAM
+   29. START ROMANTIC ATMOSPHERE
+========================================== */
+
+function startRomanticEffects() {
+
+    if (reducedMotion) {
+        return;
+    }
+
+    setInterval(
+        createHeart,
+        CONFIG.heartInterval
+    );
+
+    setInterval(
+        createRose,
+        CONFIG.roseInterval
+    );
+
+    setInterval(
+        createGlowParticle,
+        CONFIG.particleInterval
+    );
+
+    setInterval(
+        createFirework,
+        CONFIG.fireworkInterval
+    );
+
+}
+
+
+/* ==========================================
+   30. INITIALIZE THE EXPERIENCE
+========================================== */
+
+async function initializeWebsite() {
+
+    console.log(
+        "Starting Maya's birthday experience."
+    );
+
+    await loadImages();
+
+    startSlideshow();
+
+    startRomanticEffects();
+
+    await loadFlowers();
+
+    await loadSongs();
+
+    console.log("Photos loaded:", images.length);
+
+    console.log("Songs loaded:", songs.length);
+
+    console.log("Roses loaded:", flowers.length);
+
+    console.log("Birthday website ready.");
+
+}
+
+
+/* ==========================================
+   31. START THE WEBSITE
 ========================================== */
 
 initializeWebsite();
+
+
+
+/* =====================================
+   MAYA'S INTERACTIVE BIRTHDAY CAKE
+===================================== */
+
+(function () {
+
+    "use strict";
+
+    const openButton =
+        document.getElementById("mayaCakeOpen");
+
+    const closeButton =
+        document.getElementById("mayaCakeClose");
+
+    const replayButton =
+        document.getElementById("mayaCakeReplay");
+
+    const experience =
+        document.getElementById("mayaCakeExperience");
+
+    const message =
+        document.getElementById("mayaCakeMessage");
+
+    const candles =
+        document.querySelectorAll(".maya-candle");
+
+    if (!openButton || !experience) {
+        return;
+    }
+
+    let extinguished = 0;
+
+
+    /* =====================================
+       01. OPEN THE BIRTHDAY EXPERIENCE
+    ===================================== */
+
+    openButton.addEventListener("click", function () {
+
+        experience.hidden = false;
+
+        openButton.hidden = true;
+
+        closeButton.focus();
+
+    });
+
+
+    /* =====================================
+       02. CLOSE THE EXPERIENCE
+    ===================================== */
+
+    closeButton.addEventListener("click", function () {
+
+        experience.hidden = true;
+
+        openButton.hidden = false;
+
+        openButton.focus();
+
+    });
+
+
+    /* =====================================
+       03. BLOW OUT EACH CANDLE
+    ===================================== */
+
+    candles.forEach(function (candle) {
+
+        candle.addEventListener("click", function () {
+
+            if (
+                candle.classList.contains(
+                    "maya-extinguished"
+                )
+            ) {
+                return;
+            }
+
+            candle.classList.add(
+                "maya-extinguished"
+            );
+
+            extinguished++;
+
+            candle.disabled = true;
+
+            const remaining =
+                candles.length - extinguished;
+
+            if (remaining > 0) {
+
+                message.textContent =
+                    remaining +
+                    " candles remaining. Keep going, Maya!";
+
+            } else {
+
+                celebrateMaya();
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================
+       04. GRAND BIRTHDAY CELEBRATION
+    ===================================== */
+
+    function celebrateMaya() {
+
+        message.textContent =
+            "Your wish has been made. Happy Birthday, Maya! ♥";
+
+        replayButton.hidden = false;
+
+        createMayaConfetti();
+
+        if (typeof createFirework === "function") {
+
+            for (let i = 0; i < 6; i++) {
+
+                setTimeout(function () {
+
+                    createFirework();
+
+                }, i * 350);
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================
+       05. GOLDEN CELEBRATION PARTICLES
+    ===================================== */
+
+    function createMayaConfetti() {
+
+        const symbols = [
+            "♥",
+            "✦",
+            "🌹",
+            "✨",
+            "🎉"
+        ];
+
+        for (let i = 0; i < 65; i++) {
+
+            const particle =
+                document.createElement("span");
+
+            particle.className =
+                "maya-celebration-spark";
+
+            particle.textContent =
+                symbols[
+                    Math.floor(
+                        Math.random() * symbols.length
+                    )
+                ];
+
+            particle.style.left =
+                Math.random() * 100 + "vw";
+
+            particle.style.top = "-30px";
+
+            particle.style.color =
+                "#ffd58a";
+
+            particle.style.animationDelay =
+                Math.random() * 1.5 + "s";
+
+            document.body.appendChild(particle);
+
+            setTimeout(function () {
+
+                particle.remove();
+
+            }, 5000);
+
+        }
+
+    }
+
+
+    /* =====================================
+       06. RESET AND REPLAY
+    ===================================== */
+
+    replayButton.addEventListener("click", function () {
+
+        extinguished = 0;
+
+        candles.forEach(function (candle) {
+
+            candle.classList.remove(
+                "maya-extinguished"
+            );
+
+            candle.disabled = false;
+
+        });
+
+        message.textContent =
+            "Tap each candle to blow it out.";
+
+        replayButton.hidden = true;
+
+    });
+
+
+    /* =====================================
+       07. ESCAPE KEY
+    ===================================== */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            !experience.hidden
+        ) {
+
+            closeButton.click();
+
+        }
+
+    });
+
+})();
+
+
+
+
+
+
+/* =====================================
+   MAYA'S INTERACTIVE HEART OF GOLD
+===================================== */
+
+(function () {
+
+    "use strict";
+
+    const heart =
+        document.getElementById(
+            "mayaGoldenHeart"
+        );
+
+    const effects =
+        document.getElementById(
+            "mayaHeartEffects"
+        );
+
+    const message =
+        document.getElementById(
+            "mayaHeartMessage"
+        );
+
+    if (!heart || !effects || !message) {
+        return;
+    }
+
+    const messages = [
+
+        "For You, Maya",
+
+        "You are my golden treasure.",
+
+        "My heart celebrates you.",
+
+        "A thousand roses for you.",
+
+        "You are my beautiful universe.",
+
+        "Happy Birthday, My Queen.",
+
+        "Yours, Fortune. ♥"
+
+    ];
+
+    let messageIndex = 0;
+
+
+    /* =====================================
+       HEART INTERACTION
+    ===================================== */
+
+    heart.addEventListener("click", function () {
+
+        const position =
+            heart.getBoundingClientRect();
+
+        const x =
+            position.left +
+            position.width / 2;
+
+        const y =
+            position.top +
+            position.height / 2;
+
+        createHeartBurst(x, y);
+
+        changeHeartMessage();
+
+    });
+
+
+    /* =====================================
+       MAGICAL PARTICLE BURST
+    ===================================== */
+
+    function createHeartBurst(x, y) {
+
+        const symbols = [
+
+            "♥",
+            "🌹",
+            "✨",
+            "💖",
+            "✦",
+            "💛"
+
+        ];
+
+        for (let i = 0; i < 35; i++) {
+
+            const particle =
+                document.createElement("span");
+
+            particle.className =
+                "maya-heart-particle";
+
+            particle.textContent =
+                symbols[
+                    Math.floor(
+                        Math.random() *
+                        symbols.length
+                    )
+                ];
+
+            const angle =
+                Math.random() *
+                Math.PI * 2;
+
+            const distance =
+                80 + Math.random() * 220;
+
+            const moveX =
+                Math.cos(angle) * distance;
+
+            const moveY =
+                Math.sin(angle) * distance;
+
+            particle.style.left = x + "px";
+
+            particle.style.top = y + "px";
+
+            particle.style.setProperty(
+                "--heart-x",
+                moveX + "px"
+            );
+
+            particle.style.setProperty(
+                "--heart-y",
+                moveY + "px"
+            );
+
+            particle.style.fontSize =
+                15 + Math.random() * 22 + "px";
+
+            effects.appendChild(particle);
+
+            setTimeout(function () {
+
+                particle.remove();
+
+            }, 2600);
+
+        }
+
+    }
+
+
+    /* =====================================
+       ROMANTIC MESSAGE
+    ===================================== */
+
+    function changeHeartMessage() {
+
+        messageIndex++;
+
+        if (messageIndex >= messages.length) {
+
+            messageIndex = 0;
+
+        }
+
+        message.textContent =
+            messages[messageIndex];
+
+    }
+
+})();
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   MAYA'S ENCHANTED BUTTERFLY BURST
+===================================== */
+
+(function () {
+
+    "use strict";
+
+    const button =
+        document.getElementById("mayaButterfly");
+
+    const effects =
+        document.getElementById("mayaButterflyEffects");
+
+    if (!button || !effects) {
+        return;
+    }
+
+    let lastBurst = 0;
+
+    button.addEventListener("click", function () {
+
+        const now = Date.now();
+
+        if (now - lastBurst < 700) {
+            return;
+        }
+
+        lastBurst = now;
+
+        const position = button.getBoundingClientRect();
+
+        const x = position.left + position.width / 2;
+        const y = position.top + position.height / 2;
+
+        createButterflyBurst(x, y);
+
+    });
+
+    function createButterflyBurst(x, y) {
+
+        const symbols = [
+            "🦋",
+            "🦋",
+            "🦋",
+            "✨",
+            "🌸",
+            "🌟",
+            "💫",
+            "🌹"
+        ];
+
+        // Expanding magical ring
+
+        const ring = document.createElement("span");
+
+        ring.className = "mayaButterflyRing";
+
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+
+        effects.appendChild(ring);
+
+        setTimeout(function () {
+            ring.remove();
+        }, 1600);
+
+
+        // Flying butterflies and stardust
+
+        for (let i = 0; i < 45; i++) {
+
+            const particle =
+                document.createElement("span");
+
+            particle.className =
+                "mayaFlyingButterfly";
+
+            particle.textContent =
+                symbols[
+                    Math.floor(
+                        Math.random() * symbols.length
+                    )
+                ];
+
+            const angle =
+                Math.random() * Math.PI * 2;
+
+            const distance =
+                100 + Math.random() * 350;
+
+            const moveX =
+                Math.cos(angle) * distance;
+
+            const moveY =
+                Math.sin(angle) * distance - 80;
+
+            particle.style.left = x + "px";
+            particle.style.top = y + "px";
+
+            particle.style.fontSize =
+                16 + Math.random() * 25 + "px";
+
+            particle.style.setProperty(
+                "--fly-x",
+                moveX + "px"
+            );
+
+            particle.style.setProperty(
+                "--fly-y",
+                moveY + "px"
+            );
+
+            effects.appendChild(particle);
+
+            setTimeout(function () {
+                particle.remove();
+            }, 3100);
+
+        }
+
+    }
+
+})();
